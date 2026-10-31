@@ -12,8 +12,10 @@ import { requestUserPermission } from "@/services/notifications";
 import { useTranslation } from "@/translations/i18n";
 import { useMutation } from "@tanstack/react-query";
 import { router } from "expo-router";
+import { useState } from "react";
 import { Platform, Pressable, useWindowDimensions } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
+import { EmailSheet } from "../components/EmailSheet";
 
 type LoginForm = {
   email: string;
@@ -26,6 +28,7 @@ export default function LoginScreen() {
   const { control, handleSubmit, setFocus } = useForm<LoginForm>({
     defaultValues: { email: "", password: "" },
   });
+  const [emailOpen, setEmailOpen] = useState(false);
 
   const { mutate, isPending, isSuccess, isError } = useMutation({
     mutationFn: async (data: LoginForm) =>
@@ -42,93 +45,138 @@ export default function LoginScreen() {
   });
 
   return (
-    <KeyboardAwareScrollView
-      keyboardDismissMode="interactive"
-      style={styles.scrollView}
-      contentContainerStyle={[styles.scrollContent, { minHeight: height }]}
-    >
-      <ThemedView style={styles.form}>
-        <ThemedText type="h1">{t("tabs.login")}</ThemedText>
-        {isSuccess && (
-          <Alert
-            variant="success"
-            size="regular"
-            description={t("login.success")}
-          />
-        )}
-        {isError && (
-          <Alert
-            variant="warning"
-            size="regular"
-            description={t("login.error")}
-          />
-        )}
+    <>
+      <KeyboardAwareScrollView
+        keyboardDismissMode="interactive"
+        style={styles.scrollView}
+        contentContainerStyle={[styles.scrollContent, { minHeight: height }]}
+      >
+        <ThemedView style={styles.form}>
+          <ThemedText type="h1">{t("tabs.login")}</ThemedText>
+          {isSuccess && (
+            <Alert
+              variant="success"
+              size="regular"
+              description={t("login.success")}
+            />
+          )}
+          {isError && (
+            <Alert
+              variant="warning"
+              size="regular"
+              description={t("login.error")}
+            />
+          )}
 
-        <TextInput
-          label={t("login.emailLabel")}
-          control={control}
-          name="email"
-          rules={{
-            required: t("login.emailRequired"),
-            pattern: {
-              value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-              message: t("login.emailInvalid"),
-            },
-          }}
-          inputProps={{
-            placeholder: t("login.emailPlaceholder"),
-            autoCapitalize: "none",
-            keyboardType: "email-address",
-            autoComplete: "email",
-            returnKeyType: "next",
-            submitBehavior: "submit",
-            onSubmitEditing: () => setFocus("password"),
-          }}
-        />
-
-        <TextInput
-          label={t("login.passwordLabel")}
-          control={control}
-          name="password"
-          rules={{
-            required: t("login.passwordRequired"),
-            minLength: {
-              value: 8,
-              message: t("login.passwordMinLength"),
-            },
-          }}
-          inputProps={{
-            placeholder: t("login.passwordPlaceholder"),
-            secureTextEntry: true,
-            autoComplete: "password",
-            autoCorrect: false,
-            autoCapitalize: "none",
-            returnKeyType: "done",
-            submitBehavior: "submit",
-            onSubmitEditing: handleSubmit((data) => mutate(data)),
-          }}
-        />
-
-        <ThemedView style={styles.button}>
-          <Button
-            content={t("login.loginButton")}
-            isPending={isPending}
-            onPress={handleSubmit((data) => mutate(data))}
-            accessibilityLabel={t("login.loginButton")}
-            accessibilityHint={t("login.accessibilityHint")}
+          <TextInput
+            label={t("login.emailLabel")}
+            control={control}
+            name="email"
+            rules={{
+              required: t("login.emailRequired"),
+              pattern: {
+                value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                message: t("login.emailInvalid"),
+              },
+            }}
+            inputProps={{
+              placeholder: t("login.emailPlaceholder"),
+              autoCapitalize: "none",
+              keyboardType: "email-address",
+              autoComplete: "email",
+              returnKeyType: "next",
+              submitBehavior: "submit",
+              onSubmitEditing: () => setFocus("password"),
+            }}
           />
-          <Pressable hitSlop={10} onPress={() => router.push("/sign-up")}>
-            <ThemedText
-              style={{ textDecorationLine: "underline" }}
-              type="bodySmaller"
-              selectable={false}
-            >
-              {t("login.noAccount")}
-            </ThemedText>
-          </Pressable>
+
+          <TextInput
+            label={t("login.passwordLabel")}
+            control={control}
+            name="password"
+            rules={{
+              required: t("login.passwordRequired"),
+              minLength: {
+                value: 8,
+                message: t("login.passwordMinLength"),
+              },
+            }}
+            inputProps={{
+              placeholder: t("login.passwordPlaceholder"),
+              secureTextEntry: true,
+              autoComplete: "password",
+              autoCorrect: false,
+              autoCapitalize: "none",
+              returnKeyType: "done",
+              submitBehavior: "submit",
+              onSubmitEditing: handleSubmit((data) => mutate(data)),
+            }}
+          />
+
+          <ThemedView style={styles.spacing}>
+            <Button
+              content={t("login.loginButton")}
+              isPending={isPending}
+              onPress={handleSubmit((data) => mutate(data))}
+              accessibilityLabel={t("login.loginButton")}
+              accessibilityHint={t("login.accessibilityHint")}
+            />
+
+            <ThemedView style={styles.spacing}>
+              <TextInput
+                label={t("login.passwordLabel")}
+                control={control}
+                name="password"
+                rules={{
+                  required: t("login.passwordRequired"),
+                  minLength: {
+                    value: 8,
+                    message: t("login.passwordMinLength"),
+                  },
+                }}
+                inputProps={{
+                  placeholder: t("login.passwordPlaceholder"),
+                  secureTextEntry: true,
+                  autoComplete: "password",
+                  autoCorrect: false,
+                  autoCapitalize: "none",
+                }}
+              />
+              <Pressable hitSlop={10} onPress={() => setEmailOpen(!emailOpen)}>
+                <ThemedText
+                  style={{ textDecorationLine: "underline" }}
+                  type="bodySmaller"
+                  selectable={false}
+                >
+                  {t("login.forgotPassword.title")}
+                </ThemedText>
+              </Pressable>
+            </ThemedView>
+
+            <ThemedView style={styles.spacing}>
+              <Button
+                content={t("login.loginButton")}
+                isPending={isPending}
+                onPress={handleSubmit((data) => mutate(data))}
+                accessibilityLabel={t("login.loginButton")}
+                accessibilityHint={t("login.accessibilityHint")}
+              />
+              <Pressable hitSlop={10} onPress={() => router.push("/sign-up")}>
+                <ThemedText
+                  style={{ textDecorationLine: "underline" }}
+                  type="bodySmaller"
+                  selectable={false}
+                >
+                  {t("login.noAccount")}
+                </ThemedText>
+              </Pressable>
+            </ThemedView>
+          </ThemedView>
         </ThemedView>
-      </ThemedView>
-    </KeyboardAwareScrollView>
+      </KeyboardAwareScrollView>
+
+      <EmailSheet open={emailOpen} setOpen={setEmailOpen} />
+    </>
   );
 }
 
@@ -148,7 +196,7 @@ const styles = StyleSheet.create((theme) => ({
   form: {
     gap: theme.spacing(4),
   },
-  button: {
+  spacing: {
     gap: theme.spacing(1),
   },
 }));
