@@ -90,28 +90,36 @@ export default function LoginScreen() {
             }}
           />
 
-          <TextInput
-            label={t("login.passwordLabel")}
-            control={control}
-            name="password"
-            rules={{
-              required: t("login.passwordRequired"),
-              minLength: {
-                value: 8,
-                message: t("login.passwordMinLength"),
-              },
-            }}
-            inputProps={{
-              placeholder: t("login.passwordPlaceholder"),
-              secureTextEntry: true,
-              autoComplete: "password",
-              autoCorrect: false,
-              autoCapitalize: "none",
-              returnKeyType: "done",
-              submitBehavior: "submit",
-              onSubmitEditing: handleSubmit((data) => mutate(data)),
-            }}
-          />
+          <ThemedView style={styles.spacing}>
+            <TextInput
+              label={t("login.passwordLabel")}
+              control={control}
+              name="password"
+              rules={{
+                required: t("login.passwordRequired"),
+                minLength: {
+                  value: 8,
+                  message: t("login.passwordMinLength"),
+                },
+              }}
+              inputProps={{
+                placeholder: t("login.passwordPlaceholder"),
+                secureTextEntry: true,
+                autoComplete: "password",
+                autoCorrect: false,
+                autoCapitalize: "none",
+              }}
+            />
+            <Pressable hitSlop={10} onPress={() => setEmailOpen(!emailOpen)}>
+              <ThemedText
+                style={{ textDecorationLine: "underline" }}
+                type="bodySmaller"
+                selectable={false}
+              >
+                {t("login.forgotPassword.title")}
+              </ThemedText>
+            </Pressable>
+          </ThemedView>
 
           <ThemedView style={styles.spacing}>
             <Button
@@ -121,56 +129,15 @@ export default function LoginScreen() {
               accessibilityLabel={t("login.loginButton")}
               accessibilityHint={t("login.accessibilityHint")}
             />
-
-            <ThemedView style={styles.spacing}>
-              <TextInput
-                label={t("login.passwordLabel")}
-                control={control}
-                name="password"
-                rules={{
-                  required: t("login.passwordRequired"),
-                  minLength: {
-                    value: 8,
-                    message: t("login.passwordMinLength"),
-                  },
-                }}
-                inputProps={{
-                  placeholder: t("login.passwordPlaceholder"),
-                  secureTextEntry: true,
-                  autoComplete: "password",
-                  autoCorrect: false,
-                  autoCapitalize: "none",
-                }}
-              />
-              <Pressable hitSlop={10} onPress={() => setEmailOpen(!emailOpen)}>
-                <ThemedText
-                  style={{ textDecorationLine: "underline" }}
-                  type="bodySmaller"
-                  selectable={false}
-                >
-                  {t("login.forgotPassword.title")}
-                </ThemedText>
-              </Pressable>
-            </ThemedView>
-
-            <ThemedView style={styles.spacing}>
-              <Button
-                content={t("login.loginButton")}
-                isPending={isPending}
-                onPress={handleSubmit((data) => mutate(data))}
-                accessibilityLabel={t("login.loginButton")}
-                accessibilityHint={t("login.accessibilityHint")}
-              />
-              <Pressable hitSlop={10} onPress={() => router.push("/sign-up")}>
-                <ThemedText
-                  style={{ textDecorationLine: "underline" }}
-                  type="bodySmaller"
-                  selectable={false}
-                >
-                  {t("login.noAccount")}
-                </ThemedText>
-              </Pressable>
-            </ThemedView>
+            <Pressable hitSlop={10} onPress={() => router.push("/sign-up")}>
+              <ThemedText
+                style={{ textDecorationLine: "underline" }}
+                type="bodySmaller"
+                selectable={false}
+              >
+                {t("login.noAccount")}
+              </ThemedText>
+            </Pressable>
           </ThemedView>
         </ThemedView>
       </KeyboardAwareScrollView>
