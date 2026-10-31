@@ -12,7 +12,8 @@ import { requestUserPermission } from "@/services/notifications";
 import { useTranslation } from "@/translations/i18n";
 import { useMutation } from "@tanstack/react-query";
 import { router } from "expo-router";
-import { Platform, Pressable } from "react-native";
+import { Platform, Pressable, useWindowDimensions } from "react-native";
+import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 
 type LoginForm = {
   email: string;
@@ -21,7 +22,8 @@ type LoginForm = {
 
 export default function LoginScreen() {
   const { t } = useTranslation();
-  const { control, handleSubmit } = useForm<LoginForm>({
+  const { height } = useWindowDimensions();
+  const { control, handleSubmit, setFocus } = useForm<LoginForm>({
     defaultValues: { email: "", password: "" },
   });
 
@@ -40,7 +42,11 @@ export default function LoginScreen() {
   });
 
   return (
-    <ThemedView type="container" style={styles.container}>
+    <KeyboardAwareScrollView
+      keyboardDismissMode="interactive"
+      style={styles.scrollView}
+      contentContainerStyle={[styles.scrollContent, { minHeight: height }]}
+    >
       <ThemedView style={styles.form}>
         <ThemedText type="h1">{t("tabs.login")}</ThemedText>
         {isSuccess && (
@@ -74,6 +80,9 @@ export default function LoginScreen() {
             autoCapitalize: "none",
             keyboardType: "email-address",
             autoComplete: "email",
+            returnKeyType: "next",
+            submitBehavior: "submit",
+            onSubmitEditing: () => setFocus("password"),
           }}
         />
 
@@ -94,6 +103,9 @@ export default function LoginScreen() {
             autoComplete: "password",
             autoCorrect: false,
             autoCapitalize: "none",
+            returnKeyType: "done",
+            submitBehavior: "submit",
+            onSubmitEditing: handleSubmit((data) => mutate(data)),
           }}
         />
 
@@ -116,22 +128,24 @@ export default function LoginScreen() {
           </Pressable>
         </ThemedView>
       </ThemedView>
-    </ThemedView>
+    </KeyboardAwareScrollView>
   );
 }
 
-const styles = StyleSheet.create((theme, rt) => ({
-  container: {
+const styles = StyleSheet.create((theme) => ({
+  scrollView: {
     flex: 1,
-    justifyContent: "center",
-    alignContent: "center",
     backgroundColor: theme.screen.default.backgroundColor,
-    transform: [{ translateY: rt.insets.ime * -1 }],
+  },
+  scrollContent: {
+    justifyContent: "center",
+    maxWidth: 800,
+    width: "100%",
+    alignSelf: "center",
+    paddingHorizontal: theme.spacing(6),
+    paddingVertical: 30,
   },
   form: {
-    flex: 1,
-    justifyContent: "center",
-    paddingHorizontal: theme.spacing(6),
     gap: theme.spacing(4),
   },
   button: {

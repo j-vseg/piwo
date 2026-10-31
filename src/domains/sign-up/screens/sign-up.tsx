@@ -15,7 +15,8 @@ import { useTranslation } from "@/translations/i18n";
 import { User } from "@react-native-firebase/auth";
 import { useMutation } from "@tanstack/react-query";
 import { router } from "expo-router";
-import { Pressable } from "react-native";
+import { Pressable, useWindowDimensions } from "react-native";
+import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 
 type SignUpForm = {
   email: string;
@@ -26,7 +27,8 @@ type SignUpForm = {
 
 export default function SignUpScreen() {
   const { t } = useTranslation();
-  const { control, handleSubmit } = useForm<SignUpForm>();
+  const { height } = useWindowDimensions();
+  const { control, handleSubmit, setFocus } = useForm<SignUpForm>();
 
   const {
     mutate: mutateCreateAuth,
@@ -70,7 +72,11 @@ export default function SignUpScreen() {
   });
 
   return (
-    <ThemedView type="container" style={styles.container}>
+    <KeyboardAwareScrollView
+      keyboardDismissMode="interactive"
+      style={styles.scrollView}
+      contentContainerStyle={[styles.scrollContent, { minHeight: height }]}
+    >
       <ThemedView style={styles.form}>
         <ThemedText type="h1">{t("tabs.signUp")}</ThemedText>
 
@@ -100,6 +106,9 @@ export default function SignUpScreen() {
           rules={{ required: t("personalDetails.firstnameRequired") }}
           inputProps={{
             placeholder: t("personalDetails.firstnamePlaceholder"),
+            returnKeyType: "next",
+            submitBehavior: "submit",
+            onSubmitEditing: () => setFocus("lastname"),
           }}
         />
         <TextInput
@@ -109,6 +118,9 @@ export default function SignUpScreen() {
           rules={{ required: t("personalDetails.lastnameRequired") }}
           inputProps={{
             placeholder: t("personalDetails.lastnamePlaceholder"),
+            returnKeyType: "next",
+            submitBehavior: "submit",
+            onSubmitEditing: () => setFocus("email"),
           }}
         />
         <TextInput
@@ -127,6 +139,9 @@ export default function SignUpScreen() {
             autoCapitalize: "none",
             keyboardType: "email-address",
             autoComplete: "email",
+            returnKeyType: "next",
+            submitBehavior: "submit",
+            onSubmitEditing: () => setFocus("password"),
           }}
         />
         <TextInput
@@ -146,6 +161,9 @@ export default function SignUpScreen() {
             autoComplete: "password",
             autoCorrect: false,
             autoCapitalize: "none",
+            returnKeyType: "done",
+            submitBehavior: "submit",
+            onSubmitEditing: handleSubmit((data) => mutateCreateAuth(data)),
           }}
         />
         <ThemedView style={styles.button}>
@@ -167,22 +185,24 @@ export default function SignUpScreen() {
           </Pressable>
         </ThemedView>
       </ThemedView>
-    </ThemedView>
+    </KeyboardAwareScrollView>
   );
 }
 
-const styles = StyleSheet.create((theme, rt) => ({
-  container: {
+const styles = StyleSheet.create((theme) => ({
+  scrollView: {
     flex: 1,
-    justifyContent: "center",
-    alignContent: "center",
     backgroundColor: theme.screen.default.backgroundColor,
-    transform: [{ translateY: rt.insets.ime * -1 }],
+  },
+  scrollContent: {
+    justifyContent: "center",
+    maxWidth: 800,
+    width: "100%",
+    alignSelf: "center",
+    paddingHorizontal: theme.spacing(6),
+    paddingVertical: 30,
   },
   form: {
-    flex: 1,
-    justifyContent: "center",
-    paddingHorizontal: theme.spacing(6),
     gap: theme.spacing(4),
   },
   button: {

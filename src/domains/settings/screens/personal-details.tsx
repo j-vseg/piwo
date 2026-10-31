@@ -15,6 +15,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { Control, FieldValues, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { StyleSheet } from "react-native-unistyles";
 import { ConfirmPassword } from "../../../components/ConfirmPassword";
 
@@ -45,6 +46,7 @@ export default function SettingsScreen() {
   const nameForm = useForm<NameFormData>();
   const emailForm = useForm<EmailFormData>();
   const passwordForm = useForm<PasswordFormData>();
+  const { setFocus: setNameFocus } = nameForm;
 
   useEffect(() => {
     if (account) {
@@ -143,7 +145,11 @@ export default function SettingsScreen() {
 
   return (
     <>
-      <ThemedView type="container">
+      <KeyboardAwareScrollView
+        keyboardDismissMode="interactive"
+        style={styles.scrollView}
+        contentContainerStyle={styles.scrollContent}
+      >
         <Group>
           <Accordion title={t("personalDetails.nameTitle")}>
             <ThemedView style={styles.group}>
@@ -168,6 +174,9 @@ export default function SettingsScreen() {
                 rules={{ required: t("personalDetails.firstnameRequired") }}
                 inputProps={{
                   placeholder: t("personalDetails.firstnamePlaceholder"),
+                  returnKeyType: "next",
+                  submitBehavior: "submit",
+                  onSubmitEditing: () => setNameFocus("lastname"),
                 }}
               />
               <TextInput
@@ -177,6 +186,11 @@ export default function SettingsScreen() {
                 rules={{ required: t("personalDetails.lastnameRequired") }}
                 inputProps={{
                   placeholder: t("personalDetails.lastnamePlaceholder"),
+                  returnKeyType: "done",
+                  submitBehavior: "submit",
+                  onSubmitEditing: nameForm.handleSubmit((data) =>
+                    mutateName(data),
+                  ),
                 }}
               />
               <Button
@@ -222,6 +236,11 @@ export default function SettingsScreen() {
                   autoCapitalize: "none",
                   keyboardType: "email-address",
                   autoComplete: "email",
+                  returnKeyType: "done",
+                  submitBehavior: "submit",
+                  onSubmitEditing: emailForm.handleSubmit(() =>
+                    setConfirmPasswordFor("email"),
+                  ),
                 }}
               />
               <Button
@@ -270,6 +289,11 @@ export default function SettingsScreen() {
                   autoComplete: "password",
                   autoCorrect: false,
                   autoCapitalize: "none",
+                  returnKeyType: "done",
+                  submitBehavior: "submit",
+                  onSubmitEditing: passwordForm.handleSubmit(() =>
+                    setConfirmPasswordFor("password"),
+                  ),
                 }}
               />
               <Button
@@ -285,7 +309,7 @@ export default function SettingsScreen() {
             </ThemedView>
           </Accordion>
         </Group>
-      </ThemedView>
+      </KeyboardAwareScrollView>
 
       <ConfirmPassword
         isOpen={confirmPasswordFor !== null}
@@ -303,6 +327,19 @@ export default function SettingsScreen() {
 }
 
 const styles = StyleSheet.create((theme) => ({
+  scrollView: {
+    flex: 1,
+    backgroundColor: theme.screen.default.backgroundColor,
+  },
+  scrollContent: {
+    maxWidth: 800,
+    width: "100%",
+    alignSelf: "center",
+    paddingHorizontal: theme.spacing(3),
+    paddingTop: theme.spacing(4),
+    paddingBottom: 30,
+    gap: theme.spacing(4),
+  },
   group: {
     flexDirection: "column",
     gap: theme.spacing(4),

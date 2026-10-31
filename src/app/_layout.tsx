@@ -14,6 +14,7 @@ import { onAuthStateChanged } from "@/services/firebase/auth";
 import { useAppStore } from "@/store/appStore";
 import { QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { Platform } from "react-native";
+import { KeyboardProvider } from "react-native-keyboard-controller";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -60,9 +61,10 @@ export default function RootLayout() {
   }, [authReady]);
 
   return (
-    <QueryClientProvider client={queryClient}>
-      {authReady && fontsLoaded && (
-        <Stack screenOptions={{ headerShown: false }}>
+    <KeyboardProvider>
+      <QueryClientProvider client={queryClient}>
+        {authReady && fontsLoaded && (
+          <Stack screenOptions={{ headerShown: false }}>
           <Stack.Protected
             guard={
               Platform.OS === OS.Android &&
@@ -109,7 +111,8 @@ export default function RootLayout() {
             }}
           />
         </Stack>
-      )}
-    </QueryClientProvider>
+        )}
+      </QueryClientProvider>
+    </KeyboardProvider>
   );
 }

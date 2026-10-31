@@ -21,6 +21,7 @@ import { useEffect } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Platform, ScrollView } from "react-native";
+import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { StyleSheet } from "react-native-unistyles";
 
 type ActivityFormData = {
@@ -144,7 +145,12 @@ export default function UpdateActivityScreen({ id }: { id: string }) {
   }
 
   return (
-    <ThemedView type="container" key={occurrence.id}>
+    <KeyboardAwareScrollView
+      keyboardDismissMode="interactive"
+      style={styles.scrollView}
+      contentContainerStyle={styles.scrollContent}
+      key={occurrence.id}
+    >
       {isSuccessUpdate && (
         <Alert
           variant="success"
@@ -212,6 +218,8 @@ export default function UpdateActivityScreen({ id }: { id: string }) {
           }}
           inputProps={{
             placeholder: t("createActivity.namePlaceholder"),
+            returnKeyType: "done",
+            submitBehavior: "submit",
           }}
         />
 
@@ -284,13 +292,23 @@ export default function UpdateActivityScreen({ id }: { id: string }) {
           accessibilityHint={t("createActivity.deleteHint")}
         />
       </ThemedView>
-    </ThemedView>
+    </KeyboardAwareScrollView>
   );
 }
 
 const styles = StyleSheet.create((theme) => ({
+  scrollView: {
+    flex: 1,
+    backgroundColor: theme.screen.default.backgroundColor,
+  },
   scrollContent: {
-    flexGrow: 1,
+    maxWidth: 800,
+    width: "100%",
+    alignSelf: "center",
+    paddingHorizontal: theme.spacing(3),
+    paddingTop: theme.spacing(4),
+    paddingBottom: 30,
+    gap: theme.spacing(4),
   },
   preview: {
     backgroundColor: theme.colors.light.white,

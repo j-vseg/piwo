@@ -17,6 +17,7 @@ import { router } from "expo-router";
 import { useForm, useWatch } from "react-hook-form";
 import { Trans, useTranslation } from "react-i18next";
 import { Platform, ScrollView } from "react-native";
+import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { StyleSheet } from "react-native-unistyles";
 import { DisplayTime } from "../components/DisplayTime";
 
@@ -80,149 +81,163 @@ export default function CreateActivityScreen() {
   });
 
   return (
-    <ScrollView contentContainerStyle={styles.scrollContent}>
-      <ThemedView type="container">
-        <ThemedView style={styles.preview}>
-          <ThemedView>
-            <ThemedText type="bodyLarge">{name || "???"}</ThemedText>
-            <DisplayTime
-              startTime={startTime}
-              endTime={endTime}
-              recurrence={recurrence}
-            />
-          </ThemedView>
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={styles.buttonContainer}
-          >
-            {AVAILABILITY_SELECTOR_STATUSES.map((statusOption) => (
-              <ThemedView
-                key={statusOption}
-                style={[styles.previewButton, { backgroundColor: eventColor }]}
-              >
-                <ThemedText type="button" style={styles.previewButtonText}>
-                  {statusOption}
-                </ThemedText>
-              </ThemedView>
-            ))}
-          </ScrollView>
-        </ThemedView>
-
-        {isSuccess && (
-          <Alert
-            variant="success"
-            size="regular"
-            description={t("createActivity.success")}
-          />
-        )}
-        {isError && (
-          <Alert
-            variant="warning"
-            size="regular"
-            description={t("createActivity.error")}
-          />
-        )}
-
-        <ThemedView style={styles.form}>
-          <TextInput
-            label={t("createActivity.nameLabel")}
-            control={methods.control}
-            name="name"
-            rules={{
-              required: t("createActivity.nameRequired"),
-            }}
-            inputProps={{
-              placeholder: t("createActivity.namePlaceholder"),
-            }}
-          />
-
-          <DateTimePicker
-            label={t("createActivity.startTimeLabel")}
-            control={methods.control}
-            name="startTime"
-            {...(Platform.OS === "android" && { mode: "datetime" })}
-            rules={{
-              required: t("createActivity.startTimeRequired"),
-              validate: (value) => {
-                if (!value) return t("createActivity.startTimeRequired");
-                if (value < now) {
-                  return t("createActivity.startTimeFuture");
-                }
-                return true;
-              },
-            }}
-          />
-
-          <DateTimePicker
-            label={t("createActivity.endTimeLabel")}
-            control={methods.control}
-            name="endTime"
-            {...(Platform.OS === "android" && { mode: "datetime" })}
-            rules={{
-              required: t("createActivity.endTimeRequired"),
-              validate: (value) => {
-                if (!value) return t("createActivity.endTimeRequired");
-                if (value < now) {
-                  return t("createActivity.endTimeFuture");
-                }
-                if (value < startTime) {
-                  return t("createActivity.endTimeAfterStart");
-                }
-                return true;
-              },
-            }}
-          />
-
-          <ThemedView style={styles.recurrence}>
-            <Picker
-              label={t("createActivity.recurrenceLabel")}
-              control={methods.control}
-              name="recurrence"
-              required={false}
-              options={Object.values(Recurrence)}
-            />
-            <ThemedText type="bodySmaller">
-              <Trans
-                i18nKey={
-                  recurrence
-                    ? "createActivity.recurrenceHint"
-                    : "createActivity.recurrenceHintNone"
-                }
-                components={{
-                  bold: <ThemedText type="bodySmaller" weight="bold" />,
-                }}
-              />
-            </ThemedText>
-          </ThemedView>
-
-          <Picker
-            label={t("createActivity.categoryLabel")}
-            control={methods.control}
-            name="category"
-            options={Object.values(Category)}
-            rules={{
-              required: t("createActivity.categoryRequired"),
-            }}
-          />
-
-          <Button
-            content={t("createActivity.submitButton")}
-            isPending={isPending}
-            disabled={isSuccess}
-            onPress={methods.handleSubmit((data) => mutate(data))}
-            accessibilityLabel={t("createActivity.submitButton")}
-            accessibilityHint={t("createActivity.submitHint")}
+    <KeyboardAwareScrollView
+      keyboardDismissMode="interactive"
+      style={styles.scrollView}
+      contentContainerStyle={styles.scrollContent}
+    >
+      <ThemedView style={styles.preview}>
+        <ThemedView>
+          <ThemedText type="bodyLarge">{name || "???"}</ThemedText>
+          <DisplayTime
+            startTime={startTime}
+            endTime={endTime}
+            recurrence={recurrence}
           />
         </ThemedView>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.buttonContainer}
+        >
+          {AVAILABILITY_SELECTOR_STATUSES.map((statusOption) => (
+            <ThemedView
+              key={statusOption}
+              style={[styles.previewButton, { backgroundColor: eventColor }]}
+            >
+              <ThemedText type="button" style={styles.previewButtonText}>
+                {statusOption}
+              </ThemedText>
+            </ThemedView>
+          ))}
+        </ScrollView>
       </ThemedView>
-    </ScrollView>
+
+      {isSuccess && (
+        <Alert
+          variant="success"
+          size="regular"
+          description={t("createActivity.success")}
+        />
+      )}
+      {isError && (
+        <Alert
+          variant="warning"
+          size="regular"
+          description={t("createActivity.error")}
+        />
+      )}
+
+      <ThemedView style={styles.form}>
+        <TextInput
+          label={t("createActivity.nameLabel")}
+          control={methods.control}
+          name="name"
+          rules={{
+            required: t("createActivity.nameRequired"),
+          }}
+          inputProps={{
+            placeholder: t("createActivity.namePlaceholder"),
+            returnKeyType: "done",
+            submitBehavior: "submit",
+          }}
+        />
+
+        <DateTimePicker
+          label={t("createActivity.startTimeLabel")}
+          control={methods.control}
+          name="startTime"
+          {...(Platform.OS === "android" && { mode: "datetime" })}
+          rules={{
+            required: t("createActivity.startTimeRequired"),
+            validate: (value) => {
+              if (!value) return t("createActivity.startTimeRequired");
+              if (value < now) {
+                return t("createActivity.startTimeFuture");
+              }
+              return true;
+            },
+          }}
+        />
+
+        <DateTimePicker
+          label={t("createActivity.endTimeLabel")}
+          control={methods.control}
+          name="endTime"
+          {...(Platform.OS === "android" && { mode: "datetime" })}
+          rules={{
+            required: t("createActivity.endTimeRequired"),
+            validate: (value) => {
+              if (!value) return t("createActivity.endTimeRequired");
+              if (value < now) {
+                return t("createActivity.endTimeFuture");
+              }
+              if (value < startTime) {
+                return t("createActivity.endTimeAfterStart");
+              }
+              return true;
+            },
+          }}
+        />
+
+        <ThemedView style={styles.recurrence}>
+          <Picker
+            label={t("createActivity.recurrenceLabel")}
+            control={methods.control}
+            name="recurrence"
+            required={false}
+            options={Object.values(Recurrence)}
+          />
+          <ThemedText type="bodySmaller">
+            <Trans
+              i18nKey={
+                recurrence
+                  ? "createActivity.recurrenceHint"
+                  : "createActivity.recurrenceHintNone"
+              }
+              components={{
+                bold: <ThemedText type="bodySmaller" weight="bold" />,
+              }}
+            />
+          </ThemedText>
+        </ThemedView>
+
+        <Picker
+          label={t("createActivity.categoryLabel")}
+          control={methods.control}
+          name="category"
+          options={Object.values(Category)}
+          rules={{
+            required: t("createActivity.categoryRequired"),
+          }}
+        />
+
+        <Button
+          content={t("createActivity.submitButton")}
+          isPending={isPending}
+          disabled={isSuccess}
+          onPress={methods.handleSubmit((data) => mutate(data))}
+          accessibilityLabel={t("createActivity.submitButton")}
+          accessibilityHint={t("createActivity.submitHint")}
+        />
+      </ThemedView>
+    </KeyboardAwareScrollView>
   );
 }
 
 const styles = StyleSheet.create((theme) => ({
+  scrollView: {
+    flex: 1,
+    backgroundColor: theme.screen.default.backgroundColor,
+  },
   scrollContent: {
-    flexGrow: 1,
+    maxWidth: 800,
+    width: "100%",
+    alignSelf: "center",
+    paddingHorizontal: theme.spacing(3),
+    paddingTop: theme.spacing(4),
+    paddingBottom: 30,
+    gap: theme.spacing(4),
   },
   preview: {
     backgroundColor: theme.colors.light.white,
