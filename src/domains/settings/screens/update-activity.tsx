@@ -20,7 +20,7 @@ import { router } from "expo-router";
 import { useEffect } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { Platform, ScrollView } from "react-native";
+import { Platform, ScrollView, useWindowDimensions } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { StyleSheet } from "react-native-unistyles";
 
@@ -35,6 +35,7 @@ const now = new Date();
 
 export default function UpdateActivityScreen({ id }: { id: string }) {
   const { t } = useTranslation();
+  const { height } = useWindowDimensions();
   const {
     data: occurrence,
     isLoading: isLoadingOccurrence,
@@ -148,7 +149,7 @@ export default function UpdateActivityScreen({ id }: { id: string }) {
     <KeyboardAwareScrollView
       keyboardDismissMode="interactive"
       style={styles.scrollView}
-      contentContainerStyle={styles.scrollContent}
+      contentContainerStyle={[styles.scrollContent, { minHeight: height }]}
       key={occurrence.id}
     >
       {isSuccessUpdate && (
