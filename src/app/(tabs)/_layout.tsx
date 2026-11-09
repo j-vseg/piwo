@@ -46,7 +46,7 @@ export default function TabsLayout() {
       badgeBackgroundColor={theme.colors.warnings.negative}
       badgeTextColor={theme.colors.dark.black}
     >
-      <NativeTabs.Trigger name="home">
+      <NativeTabs.Trigger name="(home)">
         <NativeTabs.Trigger.Label>{t("tabs.home")}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
           src={require("@/assets/images/tabIcons/cabin.png")}

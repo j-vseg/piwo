@@ -65,7 +65,7 @@ export default function TabsLayout() {
     <>
       <Tabs screenOptions={screenOptions}>
         <Tabs.Screen
-          name="home"
+          name="(home)"
           options={{
             title: t("tabs.home"),
             tabBarIcon: ({ color }) => (
