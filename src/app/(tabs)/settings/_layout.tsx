@@ -11,7 +11,7 @@ export default function SettingsLayout() {
   const isAuthorized = role === Role.BoardMember || role === Role.Advisor;
 
   return (
-    <Stack initialRouteName="index" screenOptions={{ headerShown: false }}>
+    <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="index" />
       <Stack.Protected guard={isAuthorized}>
         <Stack.Screen

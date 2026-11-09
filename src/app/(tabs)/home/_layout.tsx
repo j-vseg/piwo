@@ -5,7 +5,7 @@ export default function SettingsLayout() {
   const { theme } = useUnistyles();
 
   return (
-    <Stack initialRouteName="index" screenOptions={{ headerShown: false }}>
+    <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="index" />
       <Stack.Screen
         name="activity"

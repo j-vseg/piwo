@@ -69,7 +69,7 @@ export default function TabsLayout() {
           options={{
             title: t("tabs.home"),
             tabBarIcon: ({ color }) => (
-              <MaterialIcons name="cabin" size={24} color={color} />
+              <MaterialIcons name="cabin" size={24} color={color as string} />
             ),
             tabBarLabelStyle: { fontFamily: "Poppins" },
           }}
@@ -86,7 +86,7 @@ export default function TabsLayout() {
                   : String(data.length)
                 : undefined,
             tabBarIcon: ({ color }) => (
-              <MaterialIcons name="group" size={24} color={color} />
+              <MaterialIcons name="group" size={24} color={color as string} />
             ),
             tabBarLabelStyle: {
               fontFamily: "Poppins",
@@ -104,7 +104,7 @@ export default function TabsLayout() {
           options={{
             title: t("tabs.settings.main"),
             tabBarIcon: ({ color }) => (
-              <MaterialIcons name="settings" size={24} color={color} />
+              <MaterialIcons name="settings" size={24} color={color as string} />
             ),
             tabBarLabelStyle: { fontFamily: "Poppins" },
           }}
