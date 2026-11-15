@@ -122,7 +122,7 @@ export default function UpdateActivityScreen({ id }: { id: string }) {
         queryKey: ["occurrences-grouped"],
       });
       setTimeout(() => {
-        router.push("/(tabs)/home");
+        router.push("/(tabs)/(home)");
       }, 3000);
       methods.reset();
     },

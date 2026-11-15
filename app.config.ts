@@ -53,6 +53,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
         },
       },
     ],
+    ["./plugins/withFirebaseBom", { bom: "34.19.0" }],
     [
       "expo-font",
       {

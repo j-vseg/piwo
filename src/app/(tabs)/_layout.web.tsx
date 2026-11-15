@@ -86,7 +86,7 @@ export default function TabsLayout() {
                   : String(data.length)
                 : undefined,
             tabBarIcon: ({ color }) => (
-              <MaterialIcons name="groups" size={24} color={color} />
+              <MaterialIcons name="groups" size={24} color={color as string} />
             ),
             tabBarLabelStyle: {
               backgroundColor: theme.colors.warnings["error"],
