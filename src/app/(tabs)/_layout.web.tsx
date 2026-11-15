@@ -71,14 +71,14 @@ export default function TabsLayout() {
             tabBarIcon: ({ color }) => (
               <MaterialIcons name="cabin" size={24} color={color as string} />
             ),
-            tabBarLabelStyle: { fontFamily: "Poppins" },
+            tabBarLabelStyle: { fontFamily: "Google Sans Flex" },
           }}
         />
 
         <Tabs.Screen
-          name="manage"
+          name="bestuur"
           options={{
-            title: t("tabs.manage"),
+            title: t("tabs.bestuur.title"),
             tabBarBadge:
               data && data.length !== 0
                 ? data.length > 9
@@ -86,15 +86,14 @@ export default function TabsLayout() {
                   : String(data.length)
                 : undefined,
             tabBarIcon: ({ color }) => (
-              <MaterialIcons name="group" size={24} color={color as string} />
+              <MaterialIcons name="groups" size={24} color={color} />
             ),
             tabBarLabelStyle: {
-              fontFamily: "Poppins",
-              backgroundColor: theme.colors.warnings.negative,
+              backgroundColor: theme.colors.warnings["error"],
             },
             href:
               role === Role.BoardMember || role === Role.Advisor
-                ? "/manage"
+                ? "/bestuur"
                 : null,
           }}
         />
@@ -104,9 +103,13 @@ export default function TabsLayout() {
           options={{
             title: t("tabs.settings.main"),
             tabBarIcon: ({ color }) => (
-              <MaterialIcons name="settings" size={24} color={color as string} />
+              <MaterialIcons
+                name="settings"
+                size={24}
+                color={color as string}
+              />
             ),
-            tabBarLabelStyle: { fontFamily: "Poppins" },
+            tabBarLabelStyle: { fontFamily: "Google Sans Flex" },
           }}
         />
       </Tabs>

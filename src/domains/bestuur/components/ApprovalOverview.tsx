@@ -46,7 +46,7 @@ export function ApprovalOverview({
 
   return (
     <BottomSheet
-      title={t("manage.actionOverview.title")}
+      title={t("bestuur.actionOverview.title")}
       isPresented={open}
       onDismiss={() => setOpen(undefined)}
     >
@@ -60,22 +60,22 @@ export function ApprovalOverview({
 
       <ThemedView style={styles.container}>
         <Button
-          content={t("manage.actionOverview.approveButton")}
-          accessibilityLabel={t("manage.actionOverview.approveLabel")}
-          accessibilityHint={t("manage.actionOverview.approveHint")}
+          content={t("bestuur.actionOverview.approveButton")}
+          accessibilityLabel={t("bestuur.actionOverview.approveLabel")}
+          accessibilityHint={t("bestuur.actionOverview.approveHint")}
           isPending={isPending}
           iconLeft="check"
+          type="success"
           onPress={() => mutate({ userId, approval: Approval.Accepted })}
-          buttonStyle={styles.button(Approval.Accepted)}
         />
         <Button
-          content={t("manage.actionOverview.declineButton")}
-          accessibilityLabel={t("manage.actionOverview.declineLabel")}
-          accessibilityHint={t("manage.actionOverview.declineHint")}
+          content={t("bestuur.actionOverview.declineButton")}
+          accessibilityLabel={t("bestuur.actionOverview.declineLabel")}
+          accessibilityHint={t("bestuur.actionOverview.declineHint")}
           isPending={isPending}
           iconLeft="close"
+          type="error"
           onPress={() => mutate({ userId, approval: Approval.Declined })}
-          buttonStyle={styles.button(Approval.Declined)}
         />
       </ThemedView>
     </BottomSheet>
@@ -85,18 +85,7 @@ export function ApprovalOverview({
 const styles = StyleSheet.create((theme) => ({
   container: {
     gap: theme.spacing(4),
-    flexDirection: "row",
+    flexDirection: "column",
     justifyContent: "space-around",
   },
-  button: (approval: Approval) => ({
-    flex: 1,
-    backgroundColor:
-      approval === Approval.Accepted
-        ? theme.colors.warnings.positive
-        : theme.colors.warnings.negative,
-    borderColor:
-      approval === Approval.Accepted
-        ? theme.colors.warnings.positive
-        : theme.colors.warnings.negative,
-  }),
 }));

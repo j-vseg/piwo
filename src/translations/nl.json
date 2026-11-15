@@ -21,7 +21,10 @@
     },
     "login": "Login",
     "signUp": "Creër een account",
-    "manage": "Beheren"
+    "bestuur": {
+      "title": "Bestuur",
+      "manageUsers": "Gebruikers beheren"
+    }
   },
   "home": {
     "thisWeek": "Deze week",
@@ -67,10 +70,11 @@
     "deleteHint": "Verwijder deze activiteit",
     "deleteSuccess": "Activiteit verwijderd!",
     "deleteError": "Het is niet gelukt om de activiteit te verwijderen",
-    "success": "Activiteit aangemaakt!",
+    "success": "Activiteit aangemaakt! ",
     "error": "Het is niet gelukt om de activiteit aan te maken",
     "getActivitiesError": "Er is een fout opgetreden bij het ophalen van de activiteiten",
-    "getActivitiesEmpty": "Er zijn geen activiteiten gevonden om te wijzigen"
+    "getActivitiesEmpty": "Er zijn geen activiteiten gevonden om te wijzigen",
+    "noChanges": "Wijzig eerst de activiteit"
   },
   "settings": {
     "activitiesHeader": "Activiteiten",
@@ -88,28 +92,9 @@
     "deleteAccountError": "Account verwijderen mislukt, probeer het later nog eens",
     "aboutHeader": "Over de app",
     "whatsNew": "Wat is er nieuw?",
-    "installWebAppAndroid": "Hoe installeer ik een web-app? (Android)",
-    "installWebAppApple": "Hoe installeer ik een web-app? (Apple)",
-    "downloadApk": "Download de Android app (APK-bestand)",
-    "installApk": "Hoe installeer ik een APK-bestand? (Android)",
-    "beer_card": {
-      "title": "Bierkaart",
-      "description": "Pas hier de link voor de bierkaart kopen aan. Dit is een Rabobank Betaalverzoek link.",
-      "buy_beer_card": "Bierkaart kopen",
-      "buy_beer_card_url": "Link Bierkaart kopen aanpassen (Penningmeester)",
-      "input": {
-        "label": "Rabobank betaalverzoek link",
-        "placeholder": "https://",
-        "required": "Rabobank betaalverzoek link is verplicht",
-        "invalid": "Dit is geen Rabobank betaalverzoek link"
-      },
-      "button": {
-        "label": "Link aanpassen"
-      },
-      "success": "Link is aangepast!",
-      "error": "Het is niet gelukt om de link aan te passen",
-      "fetch_error": "Het is niet gelukt om de imformatie over de bierkaart op te halen"
-    }
+    "installWebApp": "Hoe installeer ik een web-app?",
+    "downloadApk": "Download de Android app",
+    "installApk": "Hoe installeer ik een APK-bestand?"
   },
   "personalDetails": {
     "nameTitle": "Voor- & achternaam",
@@ -143,10 +128,14 @@
     "currentPasswordPrompt": "Vul je huidige wachtwoord in",
     "currentPasswordDescription": "Om je gegevens aan te passen hebben we je wachtwoord nodig",
     "confirmButton": "Bevestigen",
-    "confirmHint": "Bevestig je wachtwoord"
+    "confirmHint": "Bevestig je wachtwoord",
+    "noChanges": "Wijzig eerst je gegevens"
   },
   "common": {
-    "unknownError": "Er is een onbekende fout opgetreden"
+    "unknownError": "Er is een onbekende fout opgetreden",
+    "android": "Android",
+    "apple": "Apple",
+    "apk_file": "APK-bestand"
   },
   "login": {
     "emailLabel": "E-mail",
@@ -245,8 +234,8 @@
       "description": "Installeer de Piwo app als web-app op je telefoon of download de Android-app."
     }
   },
-  "manage": {
-    "manageUsers": "Gebruikers beheren",
+  "bestuur": {
+    "users": "Gebruikers",
     "manageUsersError": "Er is iets missgegaan met het ophalen van alle accounts",
     "you": "Je kan je eigen rechten niet aanpassen",
     "userWaiting": "Gebruiker is in afwachting",
@@ -259,15 +248,46 @@
       "declineLabel": "Afkeuren",
       "declineHint": "Klik om deze gebruiker af te keuren"
     },
-    "accountOverview": {
-      "currentRole": "{{name}} is momenteel <bold>{{role}}</bold>",
-      "roleLabel": "Rechten aanpassen",
-      "saveButton": "Wijzigingen opslaan",
-      "saveLabel": "Wijzigingen opslaan",
-      "saveHint": "Slaat de nieuwe rechten van deze gebruiker op",
-      "revokeButton": "Toegang tot de app intrekken",
-      "revokeLabel": "Toegang intrekken",
-      "revokeHint": "Trekt de toegang van deze gebruiker tot de app in"
+    "manageUsers": {
+      "accountOverview": {
+        "currentRole": "{{name}} is momenteel <bold>{{role}}</bold>",
+        "roleLabel": "Rechten aanpassen",
+        "saveButton": "Wijzigingen opslaan",
+        "saveLabel": "Wijzigingen opslaan",
+        "saveHint": "Slaat de nieuwe rechten van deze gebruiker op",
+        "revokeButton": "Toegang tot de app intrekken",
+        "revokeLabel": "Toegang intrekken",
+        "revokeHint": "Trekt de toegang van deze gebruiker tot de app in",
+        "validation": {
+          "required": "Role is verplicht"
+        }
+      }
+    },
+    "beer_card": {
+      "title": "Bierkaart",
+      "description": "Pas hier de link voor de bierkaart kopen aan. Dit is een Rabobank Betaalverzoek link.",
+      "buy_green": "Groene bierkaart kopen",
+      "buy_pink": "Roze bierkaart kopen",
+      "green_url": "Link groene bierkaart aanpassen",
+      "pink_url": "Link roze bierkaart aanpassen",
+      "input": {
+        "label": {
+          "title": "Rabobank betaalverzoek link",
+          "green": "Groene bierkaart link",
+          "pink": "Roze bierkaart link"
+        },
+        "placeholder": "https://betaalverzoek.rabobank.nl/betaalverzoek",
+        "required": "Rabobank betaalverzoek link is verplicht",
+        "invalid": "Dit is geen Rabobank betaalverzoek link"
+      },
+      "button": {
+        "label": "Link aanpassen"
+      },
+      "success": "Link is aangepast!",
+      "error": "Het is niet gelukt om de link aan te passen",
+      "fetch_error": "Het is niet gelukt om de bierkaart informatie op te halen",
+      "fetch_error_green": "Het is niet gelukt om de link voor de groene bierkaart op te halen",
+      "fetch_error_pink": "Het is niet gelukt om de link voor de roze bierkaart op te halen"
     }
   }
 }
