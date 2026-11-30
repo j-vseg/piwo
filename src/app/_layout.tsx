@@ -8,12 +8,11 @@ import { useEffect, useState } from "react";
 
 import { Approval } from "@/constants/Approval";
 import { OS } from "@/constants/Os";
+import { useAccount } from "@/hooks/useAccount";
 import useNavigationTheme from "@/hooks/useTheme";
 import { queryClient } from "@/queryClient";
-import { getAccount } from "@/services/firebase/accounts";
 import { isVersionAboveOrEqualToSupported } from "@/services/firebase/app-version";
 import { onAuthStateChanged } from "@/services/firebase/auth";
-import { useAppStore } from "@/store/appStore";
 import { QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { Platform } from "react-native";
 
@@ -21,10 +20,9 @@ SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [userId, setUserId] = useState<string | null>(null);
   const [authReady, setAuthReady] = useState(false);
-  const [remounting, setRemounting] = useState(false);
   const navigationTheme = useNavigationTheme();
-  const approval = useAppStore((s) => s.approval);
   // expo-font config plugin only embeds fonts for native; web needs runtime loading
   const [fontsLoaded] = useFonts({
     "Google Sans Flex": require("@expo-google-fonts/google-sans-flex/400Regular/GoogleSansFlex_400Regular.ttf"),
@@ -39,43 +37,33 @@ export default function RootLayout() {
     queryClient,
   );
 
-  useEffect(() => {
-    const { setAccount, clearAccount } = useAppStore.getState();
-    return onAuthStateChanged(async (user) => {
-      const firebaseUser = user as { uid: string; email: string | null } | null;
-      if (firebaseUser) {
-        const account = await getAccount(firebaseUser.uid);
-        if (account) {
-          setAccount({
-            role: account.role,
-            approval: account.approval,
-          });
-        }
-      } else {
-        // Workaround for expo-router Stack.Protected bug (expo/expo#37316):
-        // Unmount the Stack before guards change true→false, then remount fresh.
-        setRemounting(true);
-        clearAccount();
-      }
-      setIsLoggedIn(!!user);
-      if (!authReady) {
-        setAuthReady(true);
-        SplashScreen.hideAsync();
-      }
-    });
-  }, [authReady]);
+  const { data: account, isLoading: isAccountLoading } = useAccount(
+    queryClient,
+    userId,
+  );
 
-  // Remount the Stack after logout unmounted it
   useEffect(() => {
-    if (!remounting) return;
-    const id = setTimeout(() => setRemounting(false), 0);
-    return () => clearTimeout(id);
-  }, [remounting]);
+    return onAuthStateChanged((user) => {
+      if (!user) {
+        queryClient.clear();
+      }
+
+      setUserId((user as { uid: string } | null)?.uid ?? null);
+      setIsLoggedIn(!!user);
+      setAuthReady((prev) => {
+        if (!prev) SplashScreen.hideAsync();
+        return true;
+      });
+    });
+  }, []);
+
+  const showApp =
+    authReady && fontsLoaded && (!isLoggedIn || !isAccountLoading);
 
   return (
     <ThemeProvider value={navigationTheme}>
       <QueryClientProvider client={queryClient}>
-        {authReady && fontsLoaded && !remounting && (
+        {showApp && (
           <Stack screenOptions={{ headerShown: false }}>
             <Stack.Protected
               guard={
@@ -108,13 +96,13 @@ export default function RootLayout() {
             </Stack.Protected>
 
             <Stack.Protected
-              guard={isLoggedIn && approval === Approval.Accepted}
+              guard={isLoggedIn && account?.approval === Approval.Accepted}
             >
               <Stack.Screen name="(tabs)" />
             </Stack.Protected>
 
             <Stack.Protected
-              guard={isLoggedIn && approval !== Approval.Accepted}
+              guard={isLoggedIn && account?.approval !== Approval.Accepted}
             >
               <Stack.Screen name="verify" />
             </Stack.Protected>

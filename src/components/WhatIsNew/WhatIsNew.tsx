@@ -4,7 +4,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
 import { OS } from "@/constants/Os";
 import { Role } from "@/constants/Role";
-import { useAppStore } from "@/store/appStore";
+import { useAccount } from "@/hooks/useAccount";
 import { Platform } from "react-native";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
@@ -16,9 +16,16 @@ type FeatureItem = {
   adminOnly?: boolean;
 };
 
-export const FEATURES_VERSION = 2;
+export const FEATURES_VERSION = 3;
 
 const features: FeatureItem[] = [
+  {
+    icon: "auto_awesome",
+    webIcon: "auto-awesome",
+    title: "Nieuw uiterlijk",
+    description:
+      "De app heeft een frisse nieuwe look met ondersteuning voor een donker thema.",
+  },
   {
     icon: "credit_card",
     webIcon: "credit-card",
@@ -42,7 +49,8 @@ function getIcon(feature: FeatureItem): IconName {
 
 export default function WhatIsNewOverview() {
   const { theme } = useUnistyles();
-  const role = useAppStore((s) => s.role);
+  const { data: account } = useAccount();
+  const role = account?.role;
   const isAdmin = role === Role.BoardMember || role === Role.Advisor;
 
   const visibleFeatures = features.filter((f) => !f.adminOnly || isAdmin);

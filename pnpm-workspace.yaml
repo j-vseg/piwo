@@ -8,7 +8,6 @@ catalogs:
     eslint: 9.39.5
     firebase: 13.3.0
     i18next: 27.1.2
-    immer: 11.2.10
     lottie-react-native: 7.5.1
     react: 19.3.0
     react-dom: 19.3.0
@@ -16,7 +15,6 @@ catalogs:
     react-i18next: 18.0.1
     typescript: 6.0.3
     use-debounce: 10.1.1
-    zustand: 5.1.0
 
   expo:
     "@expo-google-fonts/google-sans-flex": 0.4.7

@@ -1,5 +1,5 @@
 import { Role } from "@/constants/Role";
-import { useAppStore } from "@/store/appStore";
+import { useAccount } from "@/hooks/useAccount";
 import { Stack } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { useUnistyles } from "react-native-unistyles";
@@ -7,7 +7,8 @@ import { useUnistyles } from "react-native-unistyles";
 export default function ManageLayout() {
   const { theme } = useUnistyles();
   const { t } = useTranslation();
-  const role = useAppStore((s) => s.role);
+  const { data: account } = useAccount();
+  const role = account?.role;
   const isAuthorized = role === Role.BoardMember || role === Role.Advisor;
 
   return (

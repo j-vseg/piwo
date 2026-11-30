@@ -11,7 +11,7 @@ import {
     fetchAllAccounts,
 } from "@/services/firebase/accounts";
 import { getCurrentUser, signOut } from "@/services/firebase/auth";
-import { useAppStore } from "@/store/appStore";
+import { useAccount } from "@/hooks/useAccount";
 import { useTranslation } from "@/translations/i18n";
 import { query, where } from "@react-native-firebase/firestore";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -28,7 +28,8 @@ type DeleteAccountFormData = {
 export default function VerifyScreen() {
   const { t } = useTranslation();
   const { theme, rt } = useUnistyles();
-  const approval = useAppStore((s) => s.approval);
+  const { data: account } = useAccount();
+  const approval = account?.approval;
   const [passwordConfirmOpen, setPasswordConfirmOpen] = useState(false);
   const deleteAccountForm = useForm<DeleteAccountFormData>({
     defaultValues: { oldPassword: "" },
