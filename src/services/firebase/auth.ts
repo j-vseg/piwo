@@ -8,6 +8,7 @@ import {
     EmailAuthProvider as NativeEmailAuthProvider,
     reauthenticateWithCredential as nativeReauthenticate,
     signInWithEmailAndPassword as nativeSignIn,
+    signOut as nativeSignOut,
     updateEmail as nativeUpdateEmail,
     updatePassword as nativeUpdatePassword,
     onAuthStateChanged as onNativeAuthStateChanged,
@@ -44,7 +45,7 @@ export function getCurrentUser() {
 
 export async function signOut(): Promise<void> {
   if (Platform.OS !== OS.Web) {
-    await getNativeAuth().signOut();
+    await nativeSignOut(getNativeAuth());
   } else {
     await webSignOut(auth);
   }

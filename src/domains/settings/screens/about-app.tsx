@@ -4,7 +4,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
 import { OS } from "@/constants/Os";
 import { Role } from "@/constants/Role";
-import { useAppStore } from "@/store/appStore";
+import { useAccount } from "@/hooks/useAccount";
 import { useTranslation } from "@/translations/i18n";
 import { Platform } from "react-native";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
@@ -71,7 +71,8 @@ function getIcon(feature: FeatureItem): IconName {
 export default function AboutAppScreen() {
   const { t } = useTranslation();
   const { theme } = useUnistyles();
-  const role = useAppStore((s) => s.role);
+  const { data: account } = useAccount();
+  const role = account?.role;
   const isAdmin = role === Role.BoardMember || role === Role.Advisor;
 
   const visibleFeatures = features.filter((f) => !f.adminOnly || isAdmin);
