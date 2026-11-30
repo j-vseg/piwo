@@ -22,6 +22,7 @@ SplashScreen.preventAutoHideAsync();
 export default function RootLayout() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [authReady, setAuthReady] = useState(false);
+  const [remounting, setRemounting] = useState(false);
   const navigationTheme = useNavigationTheme();
   const approval = useAppStore((s) => s.approval);
   // expo-font config plugin only embeds fonts for native; web needs runtime loading
@@ -51,6 +52,9 @@ export default function RootLayout() {
           });
         }
       } else {
+        // Workaround for expo-router Stack.Protected bug (expo/expo#37316):
+        // Unmount the Stack before guards change true→false, then remount fresh.
+        setRemounting(true);
         clearAccount();
       }
       setIsLoggedIn(!!user);
@@ -61,10 +65,17 @@ export default function RootLayout() {
     });
   }, [authReady]);
 
+  // Remount the Stack after logout unmounted it
+  useEffect(() => {
+    if (!remounting) return;
+    const id = setTimeout(() => setRemounting(false), 0);
+    return () => clearTimeout(id);
+  }, [remounting]);
+
   return (
     <ThemeProvider value={navigationTheme}>
       <QueryClientProvider client={queryClient}>
-        {authReady && fontsLoaded && (
+        {authReady && fontsLoaded && !remounting && (
           <Stack screenOptions={{ headerShown: false }}>
             <Stack.Protected
               guard={
