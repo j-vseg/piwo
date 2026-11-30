@@ -12,7 +12,7 @@ import { queryClient } from "@/queryClient";
 import { createAuthUser, createFirestoreUser } from "@/services/firebase/auth";
 import { useAppStore } from "@/store/appStore";
 import { useTranslation } from "@/translations/i18n";
-import { User } from "@react-native-firebase/auth";
+import { User } from "firebase/auth";
 import { useMutation } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { Pressable } from "react-native";

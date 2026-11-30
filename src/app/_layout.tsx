@@ -40,26 +40,35 @@ export default function RootLayout() {
 
   useEffect(() => {
     const { setAccount, clearAccount } = useAppStore.getState();
-    return onAuthStateChanged(async (user) => {
+    return onAuthStateChanged((user) => {
       const firebaseUser = user as { uid: string; email: string | null } | null;
+
+      const finalize = () => {
+        setIsLoggedIn(!!user);
+        setAuthReady((prev) => {
+          if (!prev) SplashScreen.hideAsync();
+          return true;
+        });
+      };
+
       if (firebaseUser) {
-        const account = await getAccount(firebaseUser.uid);
-        if (account) {
-          setAccount({
-            role: account.role,
-            approval: account.approval,
-          });
-        }
+        getAccount(firebaseUser.uid)
+          .then((account) => {
+            if (account) {
+              setAccount({
+                role: account.role,
+                approval: account.approval,
+              });
+            }
+          })
+          .catch(console.error)
+          .finally(finalize);
       } else {
         clearAccount();
-      }
-      setIsLoggedIn(!!user);
-      if (!authReady) {
-        setAuthReady(true);
-        SplashScreen.hideAsync();
+        finalize();
       }
     });
-  }, [authReady]);
+  }, []);
 
   return (
     <ThemeProvider value={navigationTheme}>
