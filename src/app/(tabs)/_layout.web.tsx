@@ -66,11 +66,11 @@ export default function TabsLayout() {
     <>
       <Tabs screenOptions={screenOptions}>
         <Tabs.Screen
-          name="home"
+          name="(home)"
           options={{
             title: t("tabs.home"),
             tabBarIcon: ({ color }) => (
-              <MaterialIcons name="cabin" size={24} color={color} />
+              <MaterialIcons name="cabin" size={24} color={color as string} />
             ),
             tabBarLabelStyle: { fontFamily: "Google Sans Flex" },
           }}
@@ -87,7 +87,7 @@ export default function TabsLayout() {
                   : String(data.length)
                 : undefined,
             tabBarIcon: ({ color }) => (
-              <MaterialIcons name="groups" size={24} color={color} />
+              <MaterialIcons name="groups" size={24} color={color as string} />
             ),
             tabBarLabelStyle: {
               backgroundColor: theme.colors.warnings["error"],
@@ -104,7 +104,11 @@ export default function TabsLayout() {
           options={{
             title: t("tabs.settings.main"),
             tabBarIcon: ({ color }) => (
-              <MaterialIcons name="settings" size={24} color={color} />
+              <MaterialIcons
+                name="settings"
+                size={24}
+                color={color as string}
+              />
             ),
             tabBarLabelStyle: { fontFamily: "Google Sans Flex" },
           }}

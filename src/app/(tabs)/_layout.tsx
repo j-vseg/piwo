@@ -7,7 +7,7 @@ import { useAccount } from "@/hooks/useAccount";
 import { useTranslation } from "@/translations/i18n";
 import { query, where } from "@react-native-firebase/firestore";
 import { skipToken, useQuery } from "@tanstack/react-query";
-import { NativeTabs } from "expo-router/unstable-native-tabs";
+import { NativeTabs } from "expo-router/native-tabs";
 import { useEffect } from "react";
 import { useUnistyles } from "react-native-unistyles";
 
@@ -47,7 +47,7 @@ export default function TabsLayout() {
       badgeBackgroundColor={theme.colors.warnings["error"]}
       badgeTextColor={theme.colors.light["white"]}
     >
-      <NativeTabs.Trigger name="home">
+      <NativeTabs.Trigger name="(home)">
         <NativeTabs.Trigger.Label>{t("tabs.home")}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
           src={require("@/assets/images/tabIcons/cabin.png")}

@@ -7,7 +7,7 @@ export default function SettingsLayout() {
   const { t } = useTranslation();
 
   return (
-    <Stack initialRouteName="index" screenOptions={{ headerShown: false }}>
+    <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="index" />
       <Stack.Screen
         name="personal-details"
