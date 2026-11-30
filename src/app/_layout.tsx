@@ -20,6 +20,7 @@ SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [userId, setUserId] = useState<string | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const navigationTheme = useNavigationTheme();
   // expo-font config plugin only embeds fonts for native; web needs runtime loading
@@ -36,7 +37,10 @@ export default function RootLayout() {
     queryClient,
   );
 
-  const { data: account, isLoading: isAccountLoading } = useAccount(queryClient);
+  const { data: account, isLoading: isAccountLoading } = useAccount(
+    queryClient,
+    userId,
+  );
 
   useEffect(() => {
     return onAuthStateChanged((user) => {
@@ -44,6 +48,7 @@ export default function RootLayout() {
         queryClient.clear();
       }
 
+      setUserId((user as { uid: string } | null)?.uid ?? null);
       setIsLoggedIn(!!user);
       setAuthReady((prev) => {
         if (!prev) SplashScreen.hideAsync();
@@ -52,7 +57,8 @@ export default function RootLayout() {
     });
   }, []);
 
-  const showApp = authReady && fontsLoaded && (!isLoggedIn || !isAccountLoading);
+  const showApp =
+    authReady && fontsLoaded && (!isLoggedIn || !isAccountLoading);
 
   return (
     <ThemeProvider value={navigationTheme}>
