@@ -8,12 +8,11 @@ import { useEffect, useState } from "react";
 
 import { Approval } from "@/constants/Approval";
 import { OS } from "@/constants/Os";
+import { useAccount } from "@/hooks/useAccount";
 import useNavigationTheme from "@/hooks/useTheme";
 import { queryClient } from "@/queryClient";
-import { getAccount } from "@/services/firebase/accounts";
 import { isVersionAboveOrEqualToSupported } from "@/services/firebase/app-version";
 import { onAuthStateChanged } from "@/services/firebase/auth";
-import { useAppStore } from "@/store/appStore";
 import { QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { Platform } from "react-native";
 
@@ -23,7 +22,6 @@ export default function RootLayout() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [authReady, setAuthReady] = useState(false);
   const navigationTheme = useNavigationTheme();
-  const approval = useAppStore((s) => s.approval);
   // expo-font config plugin only embeds fonts for native; web needs runtime loading
   const [fontsLoaded] = useFonts({
     "Google Sans Flex": require("@expo-google-fonts/google-sans-flex/400Regular/GoogleSansFlex_400Regular.ttf"),
@@ -38,42 +36,28 @@ export default function RootLayout() {
     queryClient,
   );
 
+  const { data: account, isLoading: isAccountLoading } = useAccount(queryClient);
+
   useEffect(() => {
-    const { setAccount, clearAccount } = useAppStore.getState();
     return onAuthStateChanged((user) => {
-      const firebaseUser = user as { uid: string; email: string | null } | null;
-
-      const finalize = () => {
-        setIsLoggedIn(!!user);
-        setAuthReady((prev) => {
-          if (!prev) SplashScreen.hideAsync();
-          return true;
-        });
-      };
-
-      if (firebaseUser) {
-        getAccount(firebaseUser.uid)
-          .then((account) => {
-            if (account) {
-              setAccount({
-                role: account.role,
-                approval: account.approval,
-              });
-            }
-          })
-          .catch(console.error)
-          .finally(finalize);
-      } else {
-        clearAccount();
-        finalize();
+      if (!user) {
+        queryClient.clear();
       }
+
+      setIsLoggedIn(!!user);
+      setAuthReady((prev) => {
+        if (!prev) SplashScreen.hideAsync();
+        return true;
+      });
     });
   }, []);
+
+  const showApp = authReady && fontsLoaded && (!isLoggedIn || !isAccountLoading);
 
   return (
     <ThemeProvider value={navigationTheme}>
       <QueryClientProvider client={queryClient}>
-        {authReady && fontsLoaded && (
+        {showApp && (
           <Stack screenOptions={{ headerShown: false }}>
             <Stack.Protected
               guard={
@@ -106,13 +90,13 @@ export default function RootLayout() {
             </Stack.Protected>
 
             <Stack.Protected
-              guard={isLoggedIn && approval === Approval.Accepted}
+              guard={isLoggedIn && account?.approval === Approval.Accepted}
             >
               <Stack.Screen name="(tabs)" />
             </Stack.Protected>
 
             <Stack.Protected
-              guard={isLoggedIn && approval !== Approval.Accepted}
+              guard={isLoggedIn && account?.approval !== Approval.Accepted}
             >
               <Stack.Screen name="verify" />
             </Stack.Protected>

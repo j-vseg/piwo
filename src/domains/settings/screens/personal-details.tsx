@@ -4,14 +4,15 @@ import Button from "@/components/Button";
 import { Group } from "@/components/Group";
 import TextInput from "@/components/TextInput";
 import { ThemedView } from "@/components/ThemedView";
+import { useAccount } from "@/hooks/useAccount";
 import { queryClient } from "@/queryClient";
-import { getAccount, updateAccountProfile } from "@/services/firebase/accounts";
+import { updateAccountProfile } from "@/services/firebase/accounts";
 import {
   getCurrentUser,
   updateUserEmail,
   updateUserPassword,
 } from "@/services/firebase/auth";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { Control, FieldValues, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -36,11 +37,7 @@ type PasswordFormData = {
 export default function SettingsScreen() {
   const { t } = useTranslation();
   const user = getCurrentUser();
-  const { data: account } = useQuery({
-    queryKey: ["account", user?.uid],
-    queryFn: () => getAccount(user!.uid),
-    enabled: !!user,
-  });
+  const { data: account } = useAccount();
 
   const nameForm = useForm<NameFormData>();
   const emailForm = useForm<EmailFormData>();

@@ -36,7 +36,6 @@
     "expo-web-browser": "catalog:expo",
     "firebase": "catalog:default",
     "i18next": "catalog:default",
-    "immer": "catalog:default",
     "lottie-react-native": "catalog:default",
     "react": "catalog:default",
     "react-dom": "catalog:default",
@@ -52,8 +51,7 @@
     "react-native-web": "catalog:react-native",
     "react-native-webview": "catalog:react-native",
     "react-native-worklets": "catalog:react-native",
-    "use-debounce": "catalog:default",
-    "zustand": "catalog:default"
+    "use-debounce": "catalog:default"
   },
   "devDependencies": {
     "@types/react": "catalog:default",

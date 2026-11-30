@@ -8,7 +8,6 @@ catalogs:
     eslint: "9.39.5"
     firebase: "13.0.0"
     i18next: "26.4.6"
-    immer: "11.1.21"
     lottie-react-native: "7.3.8"
     react: "19.2.3"
     react-dom: "19.2.3"
@@ -16,7 +15,6 @@ catalogs:
     react-i18next: "17.0.18"
     typescript: "6.0.3"
     use-debounce: "10.1.1"
-    zustand: "5.0.15"
 
   expo:
     "@expo-google-fonts/google-sans-flex": 0.4.7

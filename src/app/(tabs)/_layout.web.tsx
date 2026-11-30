@@ -6,7 +6,7 @@ import { Approval } from "@/constants/Approval";
 import { Role } from "@/constants/Role";
 import { fetchAllAccounts } from "@/services/firebase/accounts";
 import { deletePastEvents } from "@/services/firebase/events";
-import { useAppStore } from "@/store/appStore";
+import { useAccount } from "@/hooks/useAccount";
 import { useTranslation } from "@/translations/i18n";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { query, where } from "@react-native-firebase/firestore";
@@ -22,7 +22,8 @@ type BottomTabNavigationOptions = NonNullable<
 export default function TabsLayout() {
   const { t } = useTranslation();
   const { theme } = useUnistyles();
-  const role = useAppStore((s) => s.role);
+  const { data: account } = useAccount();
+  const role = account?.role;
   const { data } = useQuery({
     queryKey: ["not-approved-users-number"],
     queryFn:
