@@ -1,3 +1,4 @@
+import { KeyboardAwareScreen } from "@/components/KeyboardAwareScreen";
 import { Alert } from "@/components/Alert";
 import Button from "@/components/Button";
 import DateTimePicker from "@/components/DateTimePicker/DateTimePicker";
@@ -142,7 +143,7 @@ export default function UpdateActivityScreen({ id }: { id: string }) {
   }
 
   return (
-    <ThemedView type="container" key={occurrence.id}>
+    <KeyboardAwareScreen key={occurrence.id} style={styles.content}>
       {isSuccessUpdate && (
         <Alert
           variant="success"
@@ -195,6 +196,8 @@ export default function UpdateActivityScreen({ id }: { id: string }) {
           }}
           inputProps={{
             placeholder: t("createActivity.namePlaceholder"),
+            returnKeyType: "done",
+            submitBehavior: "submit",
           }}
         />
 
@@ -270,13 +273,13 @@ export default function UpdateActivityScreen({ id }: { id: string }) {
           type="error"
         />
       </ThemedView>
-    </ThemedView>
+    </KeyboardAwareScreen>
   );
 }
 
 const styles = StyleSheet.create((theme) => ({
-  scrollContent: {
-    flexGrow: 1,
+  content: {
+    gap: theme.spacing(8),
   },
   preview: {
     backgroundColor: theme.colors.light.white,

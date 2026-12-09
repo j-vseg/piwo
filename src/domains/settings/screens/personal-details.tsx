@@ -1,3 +1,4 @@
+import { KeyboardAwareScreen } from "@/components/KeyboardAwareScreen";
 import { Accordion } from "@/components/Accordion";
 import { Alert } from "@/components/Alert";
 import Button from "@/components/Button";
@@ -45,6 +46,7 @@ export default function SettingsScreen() {
   const nameForm = useForm<NameFormData>();
   const emailForm = useForm<EmailFormData>();
   const passwordForm = useForm<PasswordFormData>();
+  const { setFocus: setNameFocus } = nameForm;
 
   useEffect(() => {
     if (account) {
@@ -143,7 +145,7 @@ export default function SettingsScreen() {
 
   return (
     <>
-      <ThemedView type="container">
+      <KeyboardAwareScreen style={styles.content}>
         <Group>
           <Accordion title={t("personalDetails.nameTitle")}>
             <ThemedView style={styles.group}>
@@ -170,6 +172,9 @@ export default function SettingsScreen() {
                 }}
                 inputProps={{
                   placeholder: t("personalDetails.firstnamePlaceholder"),
+                  returnKeyType: "next",
+                  submitBehavior: "submit",
+                  onSubmitEditing: () => setNameFocus("lastname"),
                 }}
               />
               <TextInput
@@ -181,6 +186,11 @@ export default function SettingsScreen() {
                 }}
                 inputProps={{
                   placeholder: t("personalDetails.lastnamePlaceholder"),
+                  returnKeyType: "done",
+                  submitBehavior: "submit",
+                  onSubmitEditing: nameForm.handleSubmit((data) =>
+                    mutateName(data),
+                  ),
                 }}
               />
               <Button
@@ -225,6 +235,11 @@ export default function SettingsScreen() {
                   autoCapitalize: "none",
                   keyboardType: "email-address",
                   autoComplete: "email",
+                  returnKeyType: "done",
+                  submitBehavior: "submit",
+                  onSubmitEditing: emailForm.handleSubmit(() =>
+                    setConfirmPasswordFor("email"),
+                  ),
                 }}
               />
               <Button
@@ -272,6 +287,11 @@ export default function SettingsScreen() {
                   autoComplete: "password",
                   autoCorrect: false,
                   autoCapitalize: "none",
+                  returnKeyType: "done",
+                  submitBehavior: "submit",
+                  onSubmitEditing: passwordForm.handleSubmit(() =>
+                    setConfirmPasswordFor("password"),
+                  ),
                 }}
               />
               <Button
@@ -286,7 +306,7 @@ export default function SettingsScreen() {
             </ThemedView>
           </Accordion>
         </Group>
-      </ThemedView>
+      </KeyboardAwareScreen>
 
       <ConfirmPassword
         isOpen={confirmPasswordFor !== null}
@@ -304,6 +324,9 @@ export default function SettingsScreen() {
 }
 
 const styles = StyleSheet.create((theme) => ({
+  content: {
+    gap: theme.spacing(4),
+  },
   group: {
     flexDirection: "column",
     gap: theme.spacing(4),

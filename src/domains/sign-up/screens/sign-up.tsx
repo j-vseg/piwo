@@ -1,6 +1,7 @@
 import { useForm } from "react-hook-form";
 import { StyleSheet } from "react-native-unistyles";
 
+import { KeyboardAwareScreen } from "@/components/KeyboardAwareScreen";
 import { Alert } from "@/components/Alert";
 import Button from "@/components/Button";
 import TextInput from "@/components/TextInput";
@@ -26,7 +27,7 @@ type SignUpForm = {
 
 export default function SignUpScreen() {
   const { t } = useTranslation();
-  const { control, handleSubmit } = useForm<SignUpForm>();
+  const { control, handleSubmit, setFocus } = useForm<SignUpForm>();
 
   const {
     mutate: mutateCreateAuth,
@@ -70,7 +71,7 @@ export default function SignUpScreen() {
   });
 
   return (
-    <ThemedView type="container" style={styles.container}>
+    <KeyboardAwareScreen style={styles.content}>
       <ThemedView style={styles.form}>
         <ThemedText type="h1" style={styles.title}>
           {t("tabs.signUp")}
@@ -102,6 +103,9 @@ export default function SignUpScreen() {
           rules={{ required: t("personalDetails.firstnameRequired") }}
           inputProps={{
             placeholder: t("personalDetails.firstnamePlaceholder"),
+            returnKeyType: "next",
+            submitBehavior: "submit",
+            onSubmitEditing: () => setFocus("lastname"),
           }}
         />
         <TextInput
@@ -111,6 +115,9 @@ export default function SignUpScreen() {
           rules={{ required: t("personalDetails.lastnameRequired") }}
           inputProps={{
             placeholder: t("personalDetails.lastnamePlaceholder"),
+            returnKeyType: "next",
+            submitBehavior: "submit",
+            onSubmitEditing: () => setFocus("email"),
           }}
         />
         <TextInput
@@ -129,6 +136,9 @@ export default function SignUpScreen() {
             autoCapitalize: "none",
             keyboardType: "email-address",
             autoComplete: "email",
+            returnKeyType: "next",
+            submitBehavior: "submit",
+            onSubmitEditing: () => setFocus("password"),
           }}
         />
         <TextInput
@@ -148,6 +158,9 @@ export default function SignUpScreen() {
             autoComplete: "password",
             autoCorrect: false,
             autoCapitalize: "none",
+            returnKeyType: "done",
+            submitBehavior: "submit",
+            onSubmitEditing: handleSubmit((data) => mutateCreateAuth(data)),
           }}
         />
         <ThemedView style={styles.button}>
@@ -169,22 +182,18 @@ export default function SignUpScreen() {
           </Pressable>
         </ThemedView>
       </ThemedView>
-    </ThemedView>
+    </KeyboardAwareScreen>
   );
 }
 
 const styles = StyleSheet.create((theme, rt) => ({
-  container: {
-    flex: 1,
+  content: {
     justifyContent: "center",
-    alignContent: "center",
-    backgroundColor: theme.screen.default.backgroundColor,
-    transform: [{ translateY: rt.insets.ime * -1 }],
+    paddingLeft: rt.insets.left + theme.spacing(6),
+    paddingRight: rt.insets.right + theme.spacing(6),
+    paddingTop: 30,
   },
   form: {
-    flex: 1,
-    justifyContent: "center",
-    paddingHorizontal: theme.spacing(6),
     gap: theme.spacing(4),
   },
   button: {

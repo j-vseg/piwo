@@ -49,6 +49,9 @@ export function ConfirmPassword({
             autoComplete: "password",
             autoCorrect: false,
             autoCapitalize: "none",
+            returnKeyType: "done",
+            submitBehavior: "submit",
+            onSubmitEditing: onConfirm,
           }}
         />
 

@@ -4,6 +4,7 @@ import WhatIsNewBottomSheet from "@/components/WhatIsNew/WhatIsNewBottomSheet.we
 import { accountsCollection } from "@/config/firebase";
 import { Approval } from "@/constants/Approval";
 import { Role } from "@/constants/Role";
+import { useIsWebKeyboardShown } from "@/hooks/useIsWebKeyboardShown";
 import { fetchAllAccounts } from "@/services/firebase/accounts";
 import { deletePastEvents } from "@/services/firebase/events";
 import { useAppStore } from "@/store/appStore";
@@ -23,6 +24,7 @@ export default function TabsLayout() {
   const { t } = useTranslation();
   const { theme } = useUnistyles();
   const role = useAppStore((s) => s.role);
+  const isKeyboardShown = useIsWebKeyboardShown();
   const { data } = useQuery({
     queryKey: ["not-approved-users-number"],
     queryFn:
@@ -54,6 +56,8 @@ export default function TabsLayout() {
       borderTopWidth: 0,
       backgroundColor: theme.tabBar.backgroundColor,
       boxShadow: theme.tabBar.shadow,
+      // `tabBarHideOnKeyboard` relies on React Native's keyboard events, which never fire on web.
+      display: isKeyboardShown ? "none" : "flex",
     },
   };
 

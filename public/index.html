@@ -3,9 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <!-- `interactive-widget=resizes-content` shrinks the page to the space above the on-screen
+         keyboard, so the app's own scroll views reach every field. By default mobile Chrome puts
+         the keyboard over the page and scrolls the page itself instead. -->
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no, interactive-widget=resizes-content"
     />
     <title>%WEB_TITLE%</title>
     <link rel="manifest" href="/manifest.json" />

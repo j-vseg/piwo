@@ -41,10 +41,11 @@ export default function TextInput<T extends FieldValues>({
       control={control}
       name={name}
       rules={rules}
-      render={({ field: { onChange, value }, fieldState: { error } }) => (
+      render={({ field: { onChange, value, ref }, fieldState: { error } }) => (
         <ThemedView style={styles.input}>
           <Label required={required}>{label}</Label>
           <RNTextInput
+            ref={ref}
             value={value ?? ""}
             onChangeText={onChange}
             style={{

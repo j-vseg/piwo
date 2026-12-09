@@ -1,6 +1,7 @@
 import { useForm } from "react-hook-form";
 import { StyleSheet } from "react-native-unistyles";
 
+import { KeyboardAwareScreen } from "@/components/KeyboardAwareScreen";
 import { Alert } from "@/components/Alert";
 import Button from "@/components/Button";
 import TextInput from "@/components/TextInput";
@@ -23,7 +24,7 @@ type LoginForm = {
 
 export default function LoginScreen() {
   const { t } = useTranslation();
-  const { control, handleSubmit } = useForm<LoginForm>({
+  const { control, handleSubmit, setFocus } = useForm<LoginForm>({
     defaultValues: { email: "", password: "" },
   });
   const [emailOpen, setEmailOpen] = useState(false);
@@ -44,7 +45,7 @@ export default function LoginScreen() {
 
   return (
     <>
-      <ThemedView type="container" style={styles.container}>
+      <KeyboardAwareScreen style={styles.content}>
         <ThemedView style={styles.form}>
           <ThemedText type="h1" style={styles.title}>
             {t("tabs.login")}
@@ -80,6 +81,9 @@ export default function LoginScreen() {
               autoCapitalize: "none",
               keyboardType: "email-address",
               autoComplete: "email",
+              returnKeyType: "next",
+              submitBehavior: "submit",
+              onSubmitEditing: () => setFocus("password"),
             }}
           />
 
@@ -133,7 +137,7 @@ export default function LoginScreen() {
             </Pressable>
           </ThemedView>
         </ThemedView>
-      </ThemedView>
+      </KeyboardAwareScreen>
 
       <EmailSheet open={emailOpen} setOpen={setEmailOpen} />
     </>
@@ -141,17 +145,13 @@ export default function LoginScreen() {
 }
 
 const styles = StyleSheet.create((theme, rt) => ({
-  container: {
-    flex: 1,
+  content: {
     justifyContent: "center",
-    alignContent: "center",
-    backgroundColor: theme.screen.default.backgroundColor,
-    transform: [{ translateY: rt.insets.ime * -1 }],
+    paddingLeft: rt.insets.left + theme.spacing(6),
+    paddingRight: rt.insets.right + theme.spacing(6),
+    paddingTop: 30,
   },
   form: {
-    flex: 1,
-    justifyContent: "center",
-    paddingHorizontal: theme.spacing(6),
     gap: theme.spacing(4),
   },
   spacing: {

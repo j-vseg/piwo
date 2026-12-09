@@ -40,6 +40,8 @@ export default function Picker<T extends FieldValues>({
           <Label required={required}>{label}</Label>
           <ScrollView
             horizontal
+            // A tap on an option keeps the keyboard open, like the screen around it.
+            keyboardShouldPersistTaps="always"
             showsHorizontalScrollIndicator={false}
             contentContainerStyle={styles.options}
           >

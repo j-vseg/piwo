@@ -16,6 +16,7 @@ import { onAuthStateChanged } from "@/services/firebase/auth";
 import { useAppStore } from "@/store/appStore";
 import { QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { Platform } from "react-native";
+import { KeyboardProvider } from "react-native-keyboard-controller";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -62,62 +63,64 @@ export default function RootLayout() {
   }, [authReady]);
 
   return (
-    <ThemeProvider value={navigationTheme}>
-      <QueryClientProvider client={queryClient}>
-        {authReady && fontsLoaded && (
-          <Stack screenOptions={{ headerShown: false }}>
-            <Stack.Protected
-              guard={
-                Platform.OS === OS.Android &&
-                isSupported.isSuccess &&
-                isSupported.data === false
-              }
-            >
+    <KeyboardProvider>
+      <ThemeProvider value={navigationTheme}>
+        <QueryClientProvider client={queryClient}>
+          {authReady && fontsLoaded && (
+            <Stack screenOptions={{ headerShown: false }}>
+              <Stack.Protected
+                guard={
+                  Platform.OS === OS.Android &&
+                  isSupported.isSuccess &&
+                  isSupported.data === false
+                }
+              >
+                <Stack.Screen
+                  name="app-update"
+                  options={{
+                    headerShown: false,
+                    gestureEnabled: false,
+                  }}
+                />
+              </Stack.Protected>
+
+              <Stack.Protected
+                guard={
+                  !isLoggedIn &&
+                  !(
+                    Platform.OS === OS.Android &&
+                    isSupported.isSuccess &&
+                    isSupported.data === false
+                  )
+                }
+              >
+                <Stack.Screen name="index" />
+                <Stack.Screen name="sign-up" />
+              </Stack.Protected>
+
+              <Stack.Protected
+                guard={isLoggedIn && approval === Approval.Accepted}
+              >
+                <Stack.Screen name="(tabs)" />
+              </Stack.Protected>
+
+              <Stack.Protected
+                guard={isLoggedIn && approval !== Approval.Accepted}
+              >
+                <Stack.Screen name="verify" />
+              </Stack.Protected>
+
               <Stack.Screen
-                name="app-update"
+                name="what-is-new"
                 options={{
                   headerShown: false,
                   gestureEnabled: false,
                 }}
               />
-            </Stack.Protected>
-
-            <Stack.Protected
-              guard={
-                !isLoggedIn &&
-                !(
-                  Platform.OS === OS.Android &&
-                  isSupported.isSuccess &&
-                  isSupported.data === false
-                )
-              }
-            >
-              <Stack.Screen name="index" />
-              <Stack.Screen name="sign-up" />
-            </Stack.Protected>
-
-            <Stack.Protected
-              guard={isLoggedIn && approval === Approval.Accepted}
-            >
-              <Stack.Screen name="(tabs)" />
-            </Stack.Protected>
-
-            <Stack.Protected
-              guard={isLoggedIn && approval !== Approval.Accepted}
-            >
-              <Stack.Screen name="verify" />
-            </Stack.Protected>
-
-            <Stack.Screen
-              name="what-is-new"
-              options={{
-                headerShown: false,
-                gestureEnabled: false,
-              }}
-            />
-          </Stack>
-        )}
-      </QueryClientProvider>
-    </ThemeProvider>
+            </Stack>
+          )}
+        </QueryClientProvider>
+      </ThemeProvider>
+    </KeyboardProvider>
   );
 }
