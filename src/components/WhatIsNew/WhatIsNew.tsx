@@ -16,49 +16,30 @@ type FeatureItem = {
   adminOnly?: boolean;
 };
 
-export const FEATURES_VERSION = 0;
+export const FEATURES_VERSION = 3;
 
 const features: FeatureItem[] = [
   {
-    icon: "notifications",
-    webIcon: "notifications",
-    title: "Pushmeldingen",
+    icon: "auto_awesome",
+    webIcon: "auto-awesome",
+    title: "Nieuw uiterlijk",
     description:
-      "Ontvang pushmeldingen op Android en in de web-app. Schakel meldingen in of uit via de instellingen.",
+      "De app heeft een frisse nieuwe look met ondersteuning voor een donker thema.",
   },
   {
-    icon: "dark_mode",
-    webIcon: "dark-mode",
-    title: "Donker en licht thema",
+    icon: "credit_card",
+    webIcon: "credit-card",
+    title: "Groene en roze bierkaart",
     description:
-      "De app past zich automatisch aan naar een donker of licht thema op basis van je systeeminstellingen.",
+      "Koop nu apart een groene of roze bierkaart via de instellingen.",
   },
   {
-    icon: "person_remove",
-    webIcon: "person-remove",
-    title: "Toegang intrekken",
-    description: "Trek de toegang van een gebruiker in wanneer nodig.",
+    icon: "groups",
+    webIcon: "group",
+    title: "Bestuur-tab",
+    description:
+      "Bestuursleden vinden alle beheerfuncties nu in een eigen tab.",
     adminOnly: true,
-  },
-  {
-    icon: "phone_android",
-    webIcon: "phone-android",
-    title: "Android app",
-    description: "Piwo is nu beschikbaar als Android-app.",
-  },
-  {
-    icon: "system_update",
-    webIcon: "system-update",
-    title: "App updates (Android-app)",
-    description:
-      "Ontvang een melding wanneer er een nieuwe versie van de app beschikbaar is.",
-  },
-  {
-    icon: "install_mobile",
-    webIcon: "get-app",
-    title: "Installatiehandleidingen",
-    description:
-      "Stapsgewijze instructies voor het installeren van de app op Android en iOS.",
   },
 ];
 
@@ -86,9 +67,7 @@ export default function WhatIsNewOverview() {
               />
             </ThemedView>
             <ThemedView style={styles.textContainer}>
-              <ThemedText type="bodyLarge" weight="600">
-                {feature.title}
-              </ThemedText>
+              <ThemedText type="h4">{feature.title}</ThemedText>
               <ThemedText type="bodySmall" style={styles.description}>
                 {feature.description}
               </ThemedText>

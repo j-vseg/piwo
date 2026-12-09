@@ -5,13 +5,14 @@ import { accountsCollection } from "@/config/firebase";
 import { Approval } from "@/constants/Approval";
 import { Role } from "@/constants/Role";
 import { fetchAllAccounts } from "@/services/firebase/accounts";
+import { deletePastEvents } from "@/services/firebase/events";
 import { useAppStore } from "@/store/appStore";
 import { useTranslation } from "@/translations/i18n";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { query, where } from "@react-native-firebase/firestore";
 import { skipToken, useQuery } from "@tanstack/react-query";
 import { Tabs } from "expo-router";
-import { ComponentProps } from "react";
+import { ComponentProps, useEffect } from "react";
 import { useUnistyles } from "react-native-unistyles";
 
 type BottomTabNavigationOptions = NonNullable<
@@ -56,6 +57,10 @@ export default function TabsLayout() {
     },
   };
 
+  useEffect(() => {
+    deletePastEvents().catch(console.error);
+  }, []);
+
   return (
     <>
       <Tabs screenOptions={screenOptions}>
@@ -66,14 +71,14 @@ export default function TabsLayout() {
             tabBarIcon: ({ color }) => (
               <MaterialIcons name="cabin" size={24} color={color} />
             ),
-            tabBarLabelStyle: { fontFamily: "Poppins" },
+            tabBarLabelStyle: { fontFamily: "Google Sans Flex" },
           }}
         />
 
         <Tabs.Screen
-          name="manage"
+          name="bestuur"
           options={{
-            title: t("tabs.manage"),
+            title: t("tabs.bestuur.title"),
             tabBarBadge:
               data && data.length !== 0
                 ? data.length > 9
@@ -81,15 +86,14 @@ export default function TabsLayout() {
                   : String(data.length)
                 : undefined,
             tabBarIcon: ({ color }) => (
-              <MaterialIcons name="group" size={24} color={color} />
+              <MaterialIcons name="groups" size={24} color={color} />
             ),
             tabBarLabelStyle: {
-              fontFamily: "Poppins",
-              backgroundColor: theme.colors.warnings.negative,
+              backgroundColor: theme.colors.warnings["error"],
             },
             href:
               role === Role.BoardMember || role === Role.Advisor
-                ? "/manage"
+                ? "/bestuur"
                 : null,
           }}
         />
@@ -101,7 +105,7 @@ export default function TabsLayout() {
             tabBarIcon: ({ color }) => (
               <MaterialIcons name="settings" size={24} color={color} />
             ),
-            tabBarLabelStyle: { fontFamily: "Poppins" },
+            tabBarLabelStyle: { fontFamily: "Google Sans Flex" },
           }}
         />
       </Tabs>

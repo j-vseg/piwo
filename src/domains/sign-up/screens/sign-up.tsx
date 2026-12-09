@@ -78,7 +78,9 @@ export default function SignUpScreen() {
       contentContainerStyle={[styles.scrollContent, { minHeight: height }]}
     >
       <ThemedView style={styles.form}>
-        <ThemedText type="h1">{t("tabs.signUp")}</ThemedText>
+        <ThemedText type="h1" style={styles.title}>
+          {t("tabs.signUp")}
+        </ThemedText>
 
         {isSuccessCreateFirestore && (
           <Alert
@@ -207,5 +209,8 @@ const styles = StyleSheet.create((theme) => ({
   },
   button: {
     gap: theme.spacing(1),
+  },
+  title: {
+    marginBottom: theme.spacing(4),
   },
 }));

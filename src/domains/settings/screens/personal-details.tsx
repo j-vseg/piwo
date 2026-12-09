@@ -171,7 +171,9 @@ export default function SettingsScreen() {
                 label={t("personalDetails.firstnameLabel")}
                 control={nameForm.control}
                 name="firstname"
-                rules={{ required: t("personalDetails.firstnameRequired") }}
+                rules={{
+                  required: t("personalDetails.firstnameRequired"),
+                }}
                 inputProps={{
                   placeholder: t("personalDetails.firstnamePlaceholder"),
                   returnKeyType: "next",
@@ -183,7 +185,9 @@ export default function SettingsScreen() {
                 label={t("personalDetails.lastnameLabel")}
                 control={nameForm.control}
                 name="lastname"
-                rules={{ required: t("personalDetails.lastnameRequired") }}
+                rules={{
+                  required: t("personalDetails.lastnameRequired"),
+                }}
                 inputProps={{
                   placeholder: t("personalDetails.lastnamePlaceholder"),
                   returnKeyType: "done",
@@ -196,7 +200,6 @@ export default function SettingsScreen() {
               <Button
                 content={t("personalDetails.saveNameButton")}
                 isPending={isPendingName}
-                disabled={!nameForm.formState.isDirty}
                 onPress={nameForm.handleSubmit((data) => mutateName(data))}
                 accessibilityLabel={t("personalDetails.saveNameButton")}
                 accessibilityHint={t("personalDetails.saveNameHint")}
@@ -246,7 +249,6 @@ export default function SettingsScreen() {
               <Button
                 content={t("personalDetails.saveEmailButton")}
                 isPending={isPendingEmail}
-                disabled={!emailForm.formState.isDirty}
                 onPress={emailForm.handleSubmit(() =>
                   setConfirmPasswordFor("email"),
                 )}
@@ -299,7 +301,6 @@ export default function SettingsScreen() {
               <Button
                 content={t("personalDetails.savePasswordButton")}
                 isPending={isPendingPassword}
-                disabled={!passwordForm.formState.isDirty}
                 onPress={passwordForm.handleSubmit(() =>
                   setConfirmPasswordFor("password"),
                 )}

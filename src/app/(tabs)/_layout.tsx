@@ -2,11 +2,13 @@ import { accountsCollection } from "@/config/firebase";
 import { Approval } from "@/constants/Approval";
 import { Role } from "@/constants/Role";
 import { fetchAllAccounts } from "@/services/firebase/accounts";
+import { deletePastEvents } from "@/services/firebase/events";
 import { useAppStore } from "@/store/appStore";
 import { useTranslation } from "@/translations/i18n";
 import { query, where } from "@react-native-firebase/firestore";
 import { skipToken, useQuery } from "@tanstack/react-query";
 import { NativeTabs } from "expo-router/unstable-native-tabs";
+import { useEffect } from "react";
 import { useUnistyles } from "react-native-unistyles";
 
 export default function TabsLayout() {
@@ -27,18 +29,22 @@ export default function TabsLayout() {
         : skipToken,
   });
 
+  useEffect(() => {
+    deletePastEvents().catch(console.error);
+  }, []);
+
   return (
     <NativeTabs
       backgroundColor={theme.colors.light.white}
       indicatorColor={theme.colors.primitives.quinary}
-      labelStyle={{ selected: { color: theme.colors.primitives.primary } }}
+      labelStyle={{ selected: { color: theme.tabBar.activeTintColor } }}
       iconColor={{
         default: theme.tabBar.inactiveTintColor,
         selected: theme.tabBar.activeTintColor,
       }}
       rippleColor={theme.colors.primitives.quinary}
-      badgeBackgroundColor={theme.colors.warnings.negative}
-      badgeTextColor={theme.colors.dark.black}
+      badgeBackgroundColor={theme.colors.warnings["error"]}
+      badgeTextColor={theme.colors.light["white"]}
     >
       <NativeTabs.Trigger name="home">
         <NativeTabs.Trigger.Label>{t("tabs.home")}</NativeTabs.Trigger.Label>
@@ -49,17 +55,19 @@ export default function TabsLayout() {
       </NativeTabs.Trigger>
 
       <NativeTabs.Trigger
-        name="manage"
+        name="bestuur"
         hidden={role !== Role.BoardMember && role !== Role.Advisor}
       >
-        <NativeTabs.Trigger.Label>{t("tabs.manage")}</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>
+          {t("tabs.bestuur.title")}
+        </NativeTabs.Trigger.Label>
         {data && data.length > 0 && (
           <NativeTabs.Trigger.Badge>
             {data.length > 9 ? "9+" : String(data.length)}
           </NativeTabs.Trigger.Badge>
         )}
         <NativeTabs.Trigger.Icon
-          src={require("@/assets/images/tabIcons/group.png")}
+          src={require("@/assets/images/tabIcons/groups.png")}
           renderingMode="template"
         />
       </NativeTabs.Trigger>

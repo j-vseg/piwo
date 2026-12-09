@@ -52,7 +52,9 @@ export default function LoginScreen() {
         contentContainerStyle={[styles.scrollContent, { minHeight: height }]}
       >
         <ThemedView style={styles.form}>
-          <ThemedText type="h1">{t("tabs.login")}</ThemedText>
+          <ThemedText type="h1" style={styles.title}>
+            {t("tabs.login")}
+          </ThemedText>
           {isSuccess && (
             <Alert
               variant="success"
@@ -165,5 +167,8 @@ const styles = StyleSheet.create((theme) => ({
   },
   spacing: {
     gap: theme.spacing(1),
+  },
+  title: {
+    marginBottom: theme.spacing(4),
   },
 }));

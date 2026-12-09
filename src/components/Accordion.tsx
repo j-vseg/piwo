@@ -44,12 +44,12 @@ export function Accordion({
         </ThemedText>
         <IconSymbol
           name={
-            Platform.OS === OS.Web
-              ? opened
+            opened
+              ? Platform.OS === OS.Web
                 ? ("keyboard-arrow-up" as any)
-                : "keyboard-arrow-down"
-              : opened
-                ? "keyboard_arrow_up"
+                : "keyboard_arrow_up"
+              : Platform.OS === OS.Web
+                ? ("keyboard-arrow-down" as any)
                 : "keyboard_arrow_down"
           }
           size={24}
@@ -78,7 +78,7 @@ const styles = StyleSheet.create((theme) => ({
   },
   header: {
     flexDirection: "row",
-    alignItems: "flex-start",
+    alignItems: "center",
     justifyContent: "space-between",
     gap: theme.spacing(1),
   },
@@ -90,6 +90,5 @@ const styles = StyleSheet.create((theme) => ({
   },
   descriptionContainer: {
     paddingVertical: theme.spacing(6),
-    paddingHorizontal: theme.spacing(4),
   },
 }));
