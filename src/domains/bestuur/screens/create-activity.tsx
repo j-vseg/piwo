@@ -1,3 +1,4 @@
+import { KeyboardAwareScreen } from "@/components/KeyboardAwareScreen";
 import { Alert } from "@/components/Alert";
 import Button from "@/components/Button";
 import DateTimePicker from "@/components/DateTimePicker/DateTimePicker";
@@ -17,7 +18,6 @@ import { useForm, useWatch } from "react-hook-form";
 import { Trans, useTranslation } from "react-i18next";
 import { useNow } from "@/hooks/useNow";
 import { Platform } from "react-native";
-import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { StyleSheet } from "react-native-unistyles";
 import { DisplayTime } from "../../settings/components/DisplayTime";
 
@@ -81,11 +81,7 @@ export default function CreateActivityScreen() {
   });
 
   return (
-    <KeyboardAwareScrollView
-      keyboardDismissMode="interactive"
-      style={styles.scrollView}
-      contentContainerStyle={styles.scrollContent}
-    >
+    <KeyboardAwareScreen style={styles.content}>
       <ThemedView style={styles.preview}>
         <ThemedView>
           <ThemedText type="bodyLarge">{name || "???"}</ThemedText>
@@ -206,22 +202,12 @@ export default function CreateActivityScreen() {
           accessibilityHint={t("createActivity.submitHint")}
         />
       </ThemedView>
-    </KeyboardAwareScrollView>
+    </KeyboardAwareScreen>
   );
 }
 
 const styles = StyleSheet.create((theme) => ({
-  scrollView: {
-    flex: 1,
-    backgroundColor: theme.screen.default.backgroundColor,
-  },
-  scrollContent: {
-    maxWidth: 800,
-    width: "100%",
-    alignSelf: "center",
-    paddingHorizontal: theme.spacing(3),
-    paddingTop: theme.spacing(4),
-    paddingBottom: 30,
+  content: {
     gap: theme.spacing(8),
   },
   preview: {

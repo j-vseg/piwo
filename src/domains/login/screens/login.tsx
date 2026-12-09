@@ -1,6 +1,7 @@
 import { useForm } from "react-hook-form";
 import { StyleSheet } from "react-native-unistyles";
 
+import { KeyboardAwareScreen } from "@/components/KeyboardAwareScreen";
 import { Alert } from "@/components/Alert";
 import Button from "@/components/Button";
 import TextInput from "@/components/TextInput";
@@ -13,8 +14,7 @@ import { useTranslation } from "@/translations/i18n";
 import { useMutation } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useState } from "react";
-import { Platform, Pressable, useWindowDimensions } from "react-native";
-import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
+import { Platform, Pressable } from "react-native";
 import { EmailSheet } from "../components/EmailSheet";
 
 type LoginForm = {
@@ -24,7 +24,6 @@ type LoginForm = {
 
 export default function LoginScreen() {
   const { t } = useTranslation();
-  const { height } = useWindowDimensions();
   const { control, handleSubmit, setFocus } = useForm<LoginForm>({
     defaultValues: { email: "", password: "" },
   });
@@ -46,11 +45,7 @@ export default function LoginScreen() {
 
   return (
     <>
-      <KeyboardAwareScrollView
-        keyboardDismissMode="interactive"
-        style={styles.scrollView}
-        contentContainerStyle={[styles.scrollContent, { minHeight: height }]}
-      >
+      <KeyboardAwareScreen style={styles.content}>
         <ThemedView style={styles.form}>
           <ThemedText type="h1" style={styles.title}>
             {t("tabs.login")}
@@ -142,25 +137,19 @@ export default function LoginScreen() {
             </Pressable>
           </ThemedView>
         </ThemedView>
-      </KeyboardAwareScrollView>
+      </KeyboardAwareScreen>
 
       <EmailSheet open={emailOpen} setOpen={setEmailOpen} />
     </>
   );
 }
 
-const styles = StyleSheet.create((theme) => ({
-  scrollView: {
-    flex: 1,
-    backgroundColor: theme.screen.default.backgroundColor,
-  },
-  scrollContent: {
+const styles = StyleSheet.create((theme, rt) => ({
+  content: {
     justifyContent: "center",
-    maxWidth: 800,
-    width: "100%",
-    alignSelf: "center",
-    paddingHorizontal: theme.spacing(6),
-    paddingVertical: 30,
+    paddingLeft: rt.insets.left + theme.spacing(6),
+    paddingRight: rt.insets.right + theme.spacing(6),
+    paddingTop: 30,
   },
   form: {
     gap: theme.spacing(4),

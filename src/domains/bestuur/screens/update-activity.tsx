@@ -1,3 +1,4 @@
+import { KeyboardAwareScreen } from "@/components/KeyboardAwareScreen";
 import { Alert } from "@/components/Alert";
 import Button from "@/components/Button";
 import DateTimePicker from "@/components/DateTimePicker/DateTimePicker";
@@ -20,8 +21,7 @@ import { router } from "expo-router";
 import { useEffect } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { Platform, useWindowDimensions } from "react-native";
-import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
+import { Platform } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
 type ActivityFormData = {
@@ -34,7 +34,6 @@ type ActivityFormData = {
 export default function UpdateActivityScreen({ id }: { id: string }) {
   const { t } = useTranslation();
   const now = useNow();
-  const { height } = useWindowDimensions();
   const {
     data: occurrence,
     isLoading: isLoadingOccurrence,
@@ -144,12 +143,7 @@ export default function UpdateActivityScreen({ id }: { id: string }) {
   }
 
   return (
-    <KeyboardAwareScrollView
-      keyboardDismissMode="interactive"
-      style={styles.scrollView}
-      contentContainerStyle={[styles.scrollContent, { minHeight: height }]}
-      key={occurrence.id}
-    >
+    <KeyboardAwareScreen key={occurrence.id} style={styles.content}>
       {isSuccessUpdate && (
         <Alert
           variant="success"
@@ -279,22 +273,12 @@ export default function UpdateActivityScreen({ id }: { id: string }) {
           type="error"
         />
       </ThemedView>
-    </KeyboardAwareScrollView>
+    </KeyboardAwareScreen>
   );
 }
 
 const styles = StyleSheet.create((theme) => ({
-  scrollView: {
-    flex: 1,
-    backgroundColor: theme.screen.default.backgroundColor,
-  },
-  scrollContent: {
-    maxWidth: 800,
-    width: "100%",
-    alignSelf: "center",
-    paddingHorizontal: theme.spacing(3),
-    paddingTop: theme.spacing(4),
-    paddingBottom: 30,
+  content: {
     gap: theme.spacing(8),
   },
   preview: {

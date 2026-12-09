@@ -1,3 +1,4 @@
+import { KeyboardAwareScreen } from "@/components/KeyboardAwareScreen";
 import { Accordion } from "@/components/Accordion";
 import { Alert } from "@/components/Alert";
 import Button from "@/components/Button";
@@ -15,7 +16,6 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { Control, FieldValues, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { StyleSheet } from "react-native-unistyles";
 import { ConfirmPassword } from "../../../components/ConfirmPassword";
 
@@ -145,11 +145,7 @@ export default function SettingsScreen() {
 
   return (
     <>
-      <KeyboardAwareScrollView
-        keyboardDismissMode="interactive"
-        style={styles.scrollView}
-        contentContainerStyle={styles.scrollContent}
-      >
+      <KeyboardAwareScreen style={styles.content}>
         <Group>
           <Accordion title={t("personalDetails.nameTitle")}>
             <ThemedView style={styles.group}>
@@ -310,7 +306,7 @@ export default function SettingsScreen() {
             </ThemedView>
           </Accordion>
         </Group>
-      </KeyboardAwareScrollView>
+      </KeyboardAwareScreen>
 
       <ConfirmPassword
         isOpen={confirmPasswordFor !== null}
@@ -328,17 +324,7 @@ export default function SettingsScreen() {
 }
 
 const styles = StyleSheet.create((theme) => ({
-  scrollView: {
-    flex: 1,
-    backgroundColor: theme.screen.default.backgroundColor,
-  },
-  scrollContent: {
-    maxWidth: 800,
-    width: "100%",
-    alignSelf: "center",
-    paddingHorizontal: theme.spacing(3),
-    paddingTop: theme.spacing(4),
-    paddingBottom: 30,
+  content: {
     gap: theme.spacing(4),
   },
   group: {
