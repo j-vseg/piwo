@@ -31,6 +31,8 @@ onMessage(messaging, async (remoteMessage) => {
     content: {
       title: remoteMessage.notification?.title ?? "Notification",
       body: remoteMessage.notification?.body,
+      // Keep the custom data so a tap can be routed (see useNotificationNavigation).
+      data: remoteMessage.data,
     },
     trigger: null,
   });

@@ -1,6 +1,7 @@
 import { accountsCollection } from "@/config/firebase";
 import { Approval } from "@/constants/Approval";
 import { Role } from "@/constants/Role";
+import { useNotificationNavigation } from "@/hooks/useNotificationNavigation";
 import { fetchAllAccounts } from "@/services/firebase/accounts";
 import { deletePastEvents } from "@/services/firebase/events";
 import { useAppStore } from "@/store/appStore";
@@ -12,6 +13,8 @@ import { useEffect } from "react";
 import { useUnistyles } from "react-native-unistyles";
 
 export default function TabsLayout() {
+  useNotificationNavigation();
+
   const { t } = useTranslation();
   const { theme } = useUnistyles();
   const role = useAppStore((s) => s.role);
