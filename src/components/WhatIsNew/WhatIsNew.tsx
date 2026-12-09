@@ -16,30 +16,22 @@ type FeatureItem = {
   adminOnly?: boolean;
 };
 
-export const FEATURES_VERSION = 3;
+export const FEATURES_VERSION = 4;
 
 const features: FeatureItem[] = [
   {
-    icon: "auto_awesome",
-    webIcon: "auto-awesome",
-    title: "Nieuw uiterlijk",
+    icon: "keyboard",
+    webIcon: "keyboard",
+    title: "Makkelijker typen",
     description:
-      "De app heeft een frisse nieuwe look met ondersteuning voor een donker thema.",
+      "Het toetsenbord bedekt geen invoervelden meer. Spring met 'volgende' naar het volgende veld en verstuur met 'gereed'.",
   },
   {
-    icon: "credit_card",
-    webIcon: "credit-card",
-    title: "Groene en roze bierkaart",
+    icon: "notifications_active",
+    webIcon: "notifications-active",
+    title: "Direct naar je activiteit",
     description:
-      "Koop nu apart een groene of roze bierkaart via de instellingen.",
-  },
-  {
-    icon: "groups",
-    webIcon: "group",
-    title: "Bestuur-tab",
-    description:
-      "Bestuursleden vinden alle beheerfuncties nu in een eigen tab.",
-    adminOnly: true,
+      "Alleen op Android: tik op de melding voor je beschikbaarheid deze week en je komt meteen bij de activiteit.",
   },
 ];
 
